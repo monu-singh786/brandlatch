@@ -1,0 +1,18 @@
+{
+  "brand": "Vale",
+  "logo": "vale.png",
+  "scene": "pines.png",
+  "headline": "Into the hills.",
+  "note": "A trail for two",
+  "series": "THE   SUNDAY   CLUB",
+  "category": "WALK   01",
+  "palette": {
+    "paper": "#FAEDDA",
+    "ink": "#442139",
+    "accent": "#813726"
+  },
+  "editable": [
+    "headline",
+    "note"
+  ]
+}

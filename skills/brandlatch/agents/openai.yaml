@@ -1,0 +1,4 @@
+interface:
+  display_name: "BrandLatch"
+  short_description: "Edit brand templates and verify what changed"
+  default_prompt: "Use $brandlatch to change only the headline on my approved poster and show what stayed locked."

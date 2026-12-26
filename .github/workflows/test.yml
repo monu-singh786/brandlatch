@@ -1,0 +1,27 @@
+name: Test BrandLatch
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  skill:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.11", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: "python -m pip install --only-binary=:all: -r skills/brandlatch/requirements.txt"
+      - run: python -B skills/brandlatch/scripts/brandlatch.py doctor
+      - run: python -B -m unittest discover -s skills/brandlatch/tests -v
+      - run: python -B tools/package.py --out dist --smoke-test

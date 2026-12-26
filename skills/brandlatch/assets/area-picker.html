@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>BrandLatch · Select an editable area</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173B33;background:#F5F4ED;font:16px/1.45 system-ui,-apple-system,sans-serif}
+main{max-width:1210px;width:94%;margin:auto;padding:20px 0 40px}
+header,.row,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;justify-content:space-between}
+header{border-bottom:1px solid #BBC9BF;padding-bottom:14px}header b{font-size:22px;letter-spacing:-1px}
+.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+h1{font:normal clamp(34px,4.4vw,62px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:25px 0 8px}
+p{color:#45625A;margin:4px 0 15px;max-width:77ch}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 354px;gap:20px;align-items:start}
+aside,.panel{background:white;padding:18px;border:1px solid #D8E0DA;border-radius:18px}
+.drop{background:#E9ECE5;margin:15px 0;border-radius:9px;display:grid;place-items:center;overflow:hidden}
+.drop p{padding:90px 26px;text-align:center;max-width:40ch}
+h2,legend{font-size:17px;letter-spacing:-.02em;font-weight:650;margin:4px 0 7px}
+label,small{font-size:13px;line-height:1.4;color:#39564A}label{display:block;font-weight:600}
+input,button,select,.action{font:inherit;color:#133930;border:1px solid #ABBCB2;border-radius:8px;padding:8px;background:#fff;min-width:0}
+button,.action{font-size:14px;cursor:pointer;text-align:center;display:inline-block;font-weight:610;padding:9px 12px}
+button:hover{background:#EEF5E9}button[aria-pressed="true"]{background:#FFD771;color:#221C12}
+button.primary,input[type=file]::file-selector-button{color:white;background:#175442;border:0;padding:11px 16px;border-radius:9px;cursor:pointer;font-weight:600}
+.primary{width:100%;margin-top:12px}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #E97833;outline-offset:3px}
+input[type=file]{font-size:14px;border:none;padding:0;max-width:100%}input[type=file]::file-selector-button{margin-right:12px}
+input[type=number],input[type=color],select{display:block;width:100%;font-size:16px;margin:4px 0}
+input[type=color]{height:42px;padding:2px;cursor:pointer}
+fieldset{border:0;padding:0;min-width:0;margin:0 0 12px}hr{border:0;border-top:1px solid #DCE4DA;margin:15px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+canvas{max-width:100%;height:auto;max-height:74vh;display:block;cursor:crosshair;touch-action:none}
+[hidden]{display:none!important}#status{display:block;font-size:14px;min-height:2.8em;font-weight:600}
+#status.invalid{color:#9F2A1F}#dimensions{font-size:13px}#note{font-size:13px}
+@media(max-width:824px){.layout{grid-template-columns:1fr}main{max-width:680px}canvas{max-height:61vh}.panel,aside{padding:14px}}
+</style>
+</head>
+<body><main>
+<header><b>BrandLatch</b><span class="tag">Local area picker &nbsp; / &nbsp; 01</span></header>
+<h1>What can change?</h1>
+<p>Select a flat poster. Draw a box around the old text, including every shadow and accent. The replacement will cover everything inside the box with a solid color.</p>
+<div class="layout"><section class="panel" aria-label="Poster preview">
+<div class="row"><input id="file" type="file" accept="image/jpeg,image/png" aria-label="Choose a local PNG or JPEG"><span id="dimensions"></span></div>
+<div class="drop">
+<p id="empty">Choose an opaque PNG or JPEG up to 12 megapixels. Your poster stays in this browser.</p>
+<canvas id="view" width="1" height="1" hidden aria-label="Drag to select the editable rectangle, or enter its coordinates in the fields."></canvas>
+</div>
+<div class="actions"><button id="cover" type="button" aria-pressed="false" disabled>Preview solid cover</button>
+<button id="reset" type="button" disabled>Clear box</button></div>
+<hr><output id="status" aria-live="polite">Choose a poster to start.</output>
+<small>The dashed line marks the type baseline. The final text is rendered in BrandLatch with the selected font. The browser preview shows the cover and position only.</small>
+</section>
+<aside>
+<fieldset><legend>1 &nbsp; Select the area</legend>
+<div class="pair">
+<label>Left (px)<input id="x" type="number" min="0" max="8191" value="0"></label>
+<label>Top (px)<input id="y" type="number" min="0" max="8191" value="0"></label>
+<label>Width (px)<input id="w" type="number" min="1" max="8192"></label>
+<label>Height (px)<input id="h" type="number" min="1" max="8192"></label>
+</div></fieldset>
+<hr><fieldset><legend>2 &nbsp; Pick the colors</legend>
+<div class="pair">
+<label>Cover <output id="fillVal"></output><input id="fill" type="color" value="#faf5e9"></label>
+<label>Text <output id="inkVal"></output><input id="ink" type="color" value="#0d3734"></label>
+<button id="pickFill" type="button" aria-pressed="false" disabled>Sample cover</button>
+<button id="pickInk" type="button" aria-pressed="false" disabled>Sample text</button>
+</div></fieldset>
+<hr><fieldset><legend>3 &nbsp; Position one line</legend>
+<div class="pair">
+<label>Font size (px)<input id="size" type="number" min="6" max="700" value="72"></label>
+<label>Baseline (px)<input id="baseline" type="number" min="1" max="8192" value="80"></label>
+</div>
+<label>Align<select id="align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
+<small>Measure the baseline from the top of the box. Leave room for letters like g and y.</small>
+</fieldset>
+<button id="save" class="primary" type="button" disabled>Save area settings ↓</button>
+<p id="note">Give BrandLatch the original poster, the saved JSON and your licensed font. The settings contain the box, colors, type measurements and a fingerprint of this file. No image is included.</p>
+</aside></div>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const view = el("view"), ctx = view.getContext("2d");
+const source = document.createElement("canvas"), src = source.getContext("2d", {willReadFrequently:true});
+let fileHash = "", start = null, picking = "", cover = false, ticket = 0;
+const numeric = ["x","y","w","h","size","baseline"];
+function status(text, error=false) {
+  el("status").textContent = text;
+  el("status").classList.toggle("invalid", error);
+}
+function box() { return ["x","y","w","h"].map(k => el(k).valueAsNumber); }
+function valid() {
+  const [x,y,w,h] = box();
+  if (!fileHash) return "Choose a poster to start.";
+  if (!numeric.every(id => Number.isInteger(el(id).valueAsNumber) && el(id).checkValidity())) return "Draw a box or enter whole-pixel coordinates.";
+  if (x+w > view.width || y+h > view.height) return "The box must fit inside the poster.";
+  if (el("baseline").valueAsNumber > h) return "The baseline is below the selected box.";
+  if (el("fill").value === el("ink").value) return "Choose different text and cover colors.";
+  return "";
+}
+function refresh() {
+  const msg = valid(), [x,y,w,h] = box();
+  el("fillVal").textContent = el("fill").value.toUpperCase();
+  el("inkVal").textContent = el("ink").value.toUpperCase();
+  el("save").disabled = Boolean(msg) || Boolean(start) || Boolean(picking);
+  el("cover").setAttribute("aria-pressed", String(cover));
+  el("pickFill").setAttribute("aria-pressed", String(picking==="fill"));
+  el("pickInk").setAttribute("aria-pressed", String(picking==="ink"));
+  if (!fileHash) return;
+  ctx.drawImage(source, 0, 0);
+  const edge = Math.max(2, Math.round(Math.max(view.width,view.height)/450));
+  if (w > 0 && h > 0 && x >= 0 && y >= 0) {
+    if (cover && !picking) { ctx.fillStyle = el("fill").value; ctx.fillRect(x,y,w,h); }
+    ctx.strokeStyle = "#15342C"; ctx.lineWidth = edge*2.4; ctx.strokeRect(x,y,w,h);
+    ctx.strokeStyle = "#FFD341"; ctx.lineWidth = edge; ctx.strokeRect(x,y,w,h);
+    const line = el("baseline").valueAsNumber;
+    if (line > 0 && line <= h) {
+      ctx.beginPath(); ctx.setLineDash([edge*3,edge*2]); ctx.moveTo(x,y+line); ctx.lineTo(x+w,y+line);
+      ctx.strokeStyle = "#D3385A"; ctx.lineWidth = edge; ctx.stroke(); ctx.setLineDash([]);
+    }
+  }
+  status(picking ? "Click a pixel in the original to sample the "+picking+" color." :
+    msg || ("Selected "+w+" × "+h+" px. Everything else stays locked."), Boolean(msg && w && h && !picking));
+}
+function clearArea() {
+  start = null; picking = ""; cover = false;
+  for (const k of ["x","y","w","h"]) el(k).value = (k === "x" || k === "y") ? "0" : "";
+  refresh();
+}
+async function loadPoster(file) {
+  const current = ++ticket;
+  fileHash = ""; view.hidden = true; el("empty").hidden = false;
+  el("dimensions").textContent = ""; clearArea();
+  for (const k of ["reset","cover","pickFill","pickInk"]) el(k).disabled = true;
+  status("Reading local pixels…");
+  try {
+    if (!file || !["image/jpeg","image/png"].includes(file.type) || file.size > 33554432)
+      throw Error("Select a JPEG or PNG up to 32 MiB.");
+    if (!globalThis.crypto || !crypto.subtle || !globalThis.createImageBitmap)
+      throw Error("Use a current desktop browser that supports local file fingerprints.");
+    const bytes = await file.arrayBuffer();
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    const bitmap = await createImageBitmap(file, {imageOrientation:"from-image"});
+    if (current !== ticket) {bitmap.close(); return;}
+    const w = bitmap.width, h = bitmap.height;
+    if (Math.min(w,h)<32 || Math.max(w,h)>8192 || w*h>12000000) {
+      bitmap.close(); throw Error("Use a poster up to 12 megapixels with edges from 32 to 8192 pixels.");
+    }
+    view.width = source.width = w; view.height = source.height = h;
+    src.drawImage(bitmap, 0, 0); bitmap.close();
+    const data = src.getImageData(0,0,w,h).data;
+    for (let i=3;i<data.length;i+=4) if(data[i]!==255) throw Error("Flatten transparency before selecting the area.");
+    fileHash = Array.from(digest, b=>b.toString(16).padStart(2,"0")).join("");
+    el("dimensions").textContent = w+" × "+h+" px";
+    view.hidden = false; el("empty").hidden = true;
+    for (const k of ["reset","cover","pickFill","pickInk"]) el(k).disabled = false;
+    refresh();
+  } catch(err) {
+    if (current === ticket) status(err.name==="Error" ? err.message : "Cannot decode this poster. Use a still PNG or JPEG.", true);
+  }
+}
+function point(e) {
+  const r = view.getBoundingClientRect();
+  const scaled = (pos,max,size) => Math.max(0, Math.min(max, Math.round(pos*max/size)));
+  return [scaled(e.clientX-r.left,view.width,r.width), scaled(e.clientY-r.top,view.height,r.height)];
+}
+function drag(e) {
+  if (!start || start.id!==e.pointerId) return;
+  const [x,y] = point(e), h = Math.abs(y-start.y);
+  const values = [Math.min(start.x,x), Math.min(start.y,y), Math.abs(x-start.x), h];
+  ["x","y","w","h"].forEach((id,i)=> el(id).value = values[i]);
+  el("baseline").value = Math.max(1, Math.round(h*.73));
+  el("size").value = Math.min(700, Math.max(6, Math.round(h*.78)));
+  refresh();
+}
+view.addEventListener("pointerdown", e=>{
+  if(!fileHash || start || e.button!==0) return;
+  const [x,y] = point(e);
+  if (picking) {
+    const pix = src.getImageData(Math.min(x,view.width-1),Math.min(y,view.height-1),1,1).data;
+    el(picking).value = "#" + Array.from(pix.slice(0,3),v=>v.toString(16).padStart(2,"0")).join("");
+    picking = ""; refresh(); return;
+  }
+  view.setPointerCapture(e.pointerId);
+  start = {x,y,id:e.pointerId}; drag(e);
+});
+view.addEventListener("pointermove", drag);
+view.addEventListener("pointerup", e=>{if (start && start.id===e.pointerId) {drag(e);start=null;refresh();}});
+view.addEventListener("pointercancel", clearArea);
+view.addEventListener("lostpointercapture", ()=>{if (start) clearArea();});
+el("file").addEventListener("change", e=>loadPoster(e.target.files[0]));
+el("reset").onclick = clearArea;
+el("cover").onclick = ()=>{cover = !cover; picking = ""; refresh();};
+for (const [id,mode] of [["pickFill","fill"],["pickInk","ink"]])
+  el(id).onclick = ()=>{picking = picking===mode ? "" : mode;refresh();};
+for (const id of [...numeric,"fill","ink","align"]) el(id).oninput = refresh;
+function recipe() {
+  if (valid() || start || picking) return null;
+  return {schema:"brandlatch-area-1", source_sha256:fileHash, canvas:[view.width,view.height], box:box(),
+    fill:el("fill").value, ink:el("ink").value, size:el("size").valueAsNumber,
+    baseline:el("baseline").valueAsNumber, align:el("align").value};
+}
+el("save").onclick = ()=>{
+  const area = recipe(); if(!area) return;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(area,null,2)+"\n"],{type:"application/json"}));
+  const link = document.createElement("a"); link.href = url; link.download = "brandlatch-area.json";
+  link.click(); setTimeout(()=>URL.revokeObjectURL(url), 30000);
+  status("Download requested. Keep the settings with this exact original.");
+};
+refresh();
+</script>
+</body>
+</html>

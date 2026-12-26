@@ -1,0 +1,53 @@
+# BrandLatch · Social Media Templates That Stay on Brand
+
+**Change the post. Keep the brand.** An open-source Agent Skill for repeatable Instagram carousels, stories, Facebook graphics and LinkedIn posts. Replace approved text or pictures and verify the resulting PNG against the exact starting design.
+
+![The Tidefold sample changes one headline and keeps the logo, illustration and caption](docs/brandlatch-proof.png)
+
+## Why use it?
+
+A creator who updates a weekly poster can reuse the same approved file and ask for one specific change. A team can deliver only a corrected slide 02 without relying on someone remembering which settings were used last time. A review page shows the original, result and a map of changed pixels. The replay check independently renders the request again and rejects an unexpected pixel even inside a selected box.
+
+| Common need | What BrandLatch provides |
+| --- | --- |
+| Set up once | Logo or wordmark, fonts, palette, fixed artwork, protected regions and editable fields in a reviewed local snapshot |
+| Preserve an existing design | Draw an explicit rectangle on a flat poster with the offline picker and verify unchanged decoded pixels outside it |
+| Revise a series | Ordered UTF-8 CSV, optional layout selection, explicit starting version and stable slide number for a correction |
+| Stop silent drift | Missing glyphs, unavailable typefaces, text overflow, edits outside the agreed scope and changed assets stop the job |
+| Share safely | Separate final PNGs, change maps, local comparison pages and replay receipts |
+
+## Try the sample
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r skills/brandlatch/requirements.txt
+python skills/brandlatch/scripts/brandlatch.py doctor
+python skills/brandlatch/scripts/brandlatch.py demo --out scratch-demo
+```
+
+Open `scratch-demo/headline/index.html` to see the four formats. The fictional example also creates a carousel and a revision. Use a fresh output folder for every run. Run time needs only Python 3.11+, Pillow and fontTools. No server, remote account or API key is needed.
+
+## Install as an Agent Skill
+
+Copy the whole [brandlatch folder](skills/brandlatch) to a new directory called `brandlatch` in your client's skills location. See [installation and example prompts](skills/brandlatch/README.md), the [Agent Skills format](https://agentskills.io/specification) and [Codex skill locations](https://developers.openai.com/codex/skills/). Keep your own projects outside the installed folder.
+
+> Use $brandlatch to update only the headline on my approved Instagram post. Preserve the logo, type, photograph and footer. Show the comparison and verify the actual PNG.
+
+## Bring a real brand
+
+Read [the one-time brief and layout guide](skills/brandlatch/references/brand-guide.md). The built-in designs are starting points for review. You can define custom pixel dimensions and fixed artwork. For a flat poster use the [offline area picker](skills/brandlatch/assets/area-picker.html) on your computer. It requires an explicit solid cover for text. Choose a clean background for textured areas. There is no hidden-layer reconstruction.
+
+## Verify locally
+
+```sh
+python -B -m unittest discover -s skills/brandlatch/tests -v
+python -B tools/test_picker.py
+python -B tools/package.py --out dist --smoke-test
+```
+
+The optional browser test uses a disposable local Chrome or Chromium profile and a fictional poster. The package test extracts its allowlisted ZIP and runs the CLI outside the repository. The CI configuration targets Linux and macOS.
+
+The pixel guarantee applies to the decoded local PNG and approved input in a matching renderer. Review subject placement, spelling, contrast and rights. The tool does not publish posts, make network calls while rendering or determine platform compliance. [Details and privacy](skills/brandlatch/references/limits.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+
+MIT for the project. Built-in fonts use SIL OFL 1.1. See [license](LICENSE) and [attribution](skills/brandlatch/NOTICE.md).

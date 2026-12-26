@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.ttf binary
+*.png binary
+*.jpg binary
+# Keep the font publishers' exact license bytes, including their original line endings and spaces.
+*-OFL.txt -text -whitespace

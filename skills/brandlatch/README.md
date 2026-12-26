@@ -1,0 +1,45 @@
+# BrandLatch · Social media templates that stay on brand
+
+**Change the post. Keep the brand.**
+
+Use this local Agent Skill to prepare consistent social graphics. Review a brand once, choose exactly which fields can change and export lossless PNGs with a before-and-after comparison. Each export includes a change map and a record you can replay.
+
+## Try it with an assistant
+
+> Use $brandlatch to show me the fictional Tidefold example. Change only the headline to “Follow the tide.” and show the portrait before and after. Tell me if any pixels moved outside the headline.
+
+> Use $brandlatch to prepare a reusable template from my logo, licensed fonts, brand colors and photo. Only the headline and photo should change. Show me the four formats before locking them.
+
+> Use $brandlatch to update only slide 2 of my approved carousel. Keep its previous headline and picture, replace the note with “Meet by the gate” and verify it.
+
+## Install
+
+Unzip the package and keep the entire `brandlatch` directory together. In Codex, put the folder in the project's `.agents/skills/` or the user's `~/.agents/skills/`. Check for an existing copy first. Follow [Codex's local skill guidance](https://developers.openai.com/codex/skills/) if your client uses another supported location. Reopen the client if the new skill is missing. Invoke it with `$brandlatch`.
+
+Use Python 3.11+ with the two packages in [requirements.txt](requirements.txt). See [setup and exact commands](references/setup.md) for environment preparation, first use and troubleshooting.
+
+## Five-minute test
+
+From a separate working folder, set the absolute path to this skill and run the following with a prepared interpreter.
+
+```sh
+SKILL="/path/to/brandlatch"
+python "$SKILL/scripts/brandlatch.py" doctor
+python "$SKILL/scripts/brandlatch.py" demo --out BrandLatchTrial
+python -B -m unittest discover -s "$SKILL/tests" -v
+```
+
+Open `BrandLatchTrial/headline/index.html`. Compare the pictures. The demo also creates a three-card carousel and a follow-up edit that keeps the first change. The scripts work without a remote service, API account or publishing connection.
+
+## Your starting point
+
+| I have | Use |
+| --- | --- |
+| Logo, colors, copy and artwork | [One-time brief](references/brand-guide.md#route-a--a-small-brief-for-a-new-social-series) and the [fictional Vale example](assets/examples/brief.json) |
+| An existing flat JPEG or PNG | [Offline area picker](assets/area-picker.html) and [poster instructions](references/brand-guide.md#route-b--existing-png-or-jpeg) |
+| A precise design system | [Layout rules](references/brand-guide.md#route-c--exact-layout-rules) and [full template](assets/tidefold/brand.json) |
+| An approved lock and new copy | [Single posts, batches and revisions](references/setup.md) |
+
+A flat poster needs a chosen rectangular cover and the correct font. BrandLatch cannot infer hidden background detail. A pass means the requested pixels matched the engine and no pixels changed outside the selected areas. Check the final crop, text and appearance yourself. Share chosen PNGs alone. Keep private originals, licenses, comparisons and receipts off public repositories.
+
+[Limits, privacy and trust](references/limits.md) · [Code license](LICENSE) · [Font attribution](NOTICE.md)
