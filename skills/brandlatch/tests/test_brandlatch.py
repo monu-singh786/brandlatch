@@ -104,7 +104,7 @@ def tiny(root):
     )
 
 
-class Workflow(unittest.TestCase):
+class CliCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.scratch = tempfile.TemporaryDirectory(prefix="BrandLatch CLI tests ")
@@ -188,6 +188,8 @@ class Workflow(unittest.TestCase):
         self.invoke("lock", "--kit", draft, "--approve", review, "--out", snapshot)
         return snapshot
 
+
+class Workflow(CliCase):
     def image(self):
         return self.out / "images" / "01-post--card.png"
 

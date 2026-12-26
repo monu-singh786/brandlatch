@@ -2,9 +2,11 @@
 
 **Change the post. Keep the brand.**
 
-Use this local Agent Skill to prepare consistent social graphics. Review a brand once, choose exactly which fields can change and export lossless PNGs with a before-and-after comparison. Each export includes a change map and a record you can replay.
+Turn one idea into a finished poster with GPT Image artwork or your own photo, precise lettering and a consistent brand layout. The same Agent Skill can keep a series consistent. Review a brand once, choose exactly which fields can change and export lossless PNGs with a before-and-after comparison. Each export includes a change map and a record you can replay.
 
 ## Try it with an assistant
+
+> Use $brandlatch to make a complete Instagram poster for a fictional coastal print series. Generate a lighthouse at sunset with the latest GPT Image available. Write a short title, choose the colors, add the name Westhaven and export portrait and Story versions.
 
 > Use $brandlatch to show me the fictional Tidefold example. Change only the headline to “Follow the tide.” and show the portrait before and after. Tell me if any pixels moved outside the headline.
 
@@ -35,11 +37,14 @@ Open `BrandLatchTrial/headline/index.html`. Compare the pictures. The demo also 
 
 | I have | Use |
 | --- | --- |
+| A poster idea without a photo | [Generate the visual, add exact text and verify the poster](references/gpt-image.md) or try the [offline example](references/setup.md#try-a-complete-new-poster-locally) |
 | Logo, colors, copy and artwork | [One-time brief](references/brand-guide.md#route-a--a-small-brief-for-a-new-social-series) and the [fictional Vale example](assets/examples/brief.json) |
 | An existing flat JPEG or PNG | [Offline area picker](assets/area-picker.html) and [poster instructions](references/brand-guide.md#route-b--existing-png-or-jpeg) |
 | A precise design system | [Layout rules](references/brand-guide.md#route-c--exact-layout-rules) and [full template](assets/tidefold/brand.json) |
 | An approved lock and new copy | [Single posts, batches and revisions](references/setup.md) |
 
-A flat poster needs a chosen rectangular cover and the correct font. BrandLatch cannot infer hidden background detail. A pass means the requested pixels matched the engine and no pixels changed outside the selected areas. Check the final crop, text and appearance yourself. Share chosen PNGs alone. Keep private originals, licenses, comparisons and receipts off public repositories.
+Original generation uses your assistant's online image tool and its usage limits. Model selection depends on your host. The local scripts never send files or call a paid API. The new poster workflow verifies a draft by replaying it from the saved artwork. Approving a layout is a separate choice.
+
+A flat poster needs a chosen rectangular cover and the correct font. BrandLatch cannot infer hidden background detail. A verified locked edit means the requested pixels matched the engine and no pixels changed outside the selected areas. Check the final crop, text and appearance yourself. Share chosen PNGs alone. Keep private originals, licenses, comparisons and receipts off public repositories.
 
 [Limits, privacy and trust](references/limits.md) · [Code license](LICENSE) · [Font attribution](NOTICE.md)

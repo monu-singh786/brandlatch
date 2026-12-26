@@ -4,7 +4,7 @@ The ordinary workflow starts from one approved brief. The skill can prepare the 
 
 ## Route A · A small brief for a new social series
 
-Use the four built-in layouts when their structure fits the user's design. A compact brief can live in a folder with two local images and optional fonts. The [complete fictional example](../assets/examples/brief.json) is ready for `init --brand-kit`.
+Choose one of two design families, each available in four formats. A compact brief lives beside its local artwork, optional logo and optional licensed fonts. The [complete fictional example](../assets/examples/brief.json) is ready for `init --brand-kit`.
 
 ```json
 {
@@ -22,8 +22,10 @@ Use the four built-in layouts when their structure fits the user's design. A com
 }
 ```
 
+- The default `"style": "editorial"` leads with the headline. `"style": "gallery"` gives the image a larger uninterrupted frame. See the [image-led example](../assets/examples/poster.json) and [GPT Image workflow](gpt-image.md).
 - `mark` places an emblem and sets the brand name separately. `wordmark` places a complete logo in a wider, left-aligned area. Both preserve the logo aspect ratio. Prefer a high-resolution transparent PNG for a mark.
-- The paper, ink and accent colors control the built-in layouts. The series, category, logo and brand name stay fixed. List only changeable fields in `editable`. The optional third field is `scene`. Omitted fields remain visibly present and frozen.
+- Without a logo file, omit `logo` and use `"logo_mode": "type"` to set a brand name or `"logo_mode": "none"` for an unbranded poster. The `brand` value is still required for the private review page.
+- The paper, ink and accent colors control the built-in layouts. Optional `series` and `category` labels, a logo and the printed brand name are fixed. Omit `note` entirely for a headline-only design. List at least one changeable field from `headline`, `scene` and the supplied `note` in `editable`. A present field left out of `editable` stays visible and frozen.
 - The default fonts are DM Serif Display Regular and Lato Bold. For a supplied pair, add `"fonts": {"display":"Headline.ttf","sans":"Body.otf"}`. Use licensed static files. Preview the actual lettering and adjust the editable draft before approval.
 - Optional layouts are portrait 1080 × 1350, square 1080 × 1080, story 1080 × 1920, landscape 1200 × 628. These are starting canvas sizes. Check the destination's current safe area and crop before posting.
 - The image slot crops to cover each frame. Choose one image large enough for every requested slot, or give distinct designs separate kits. The starting image in this example is a 1400 × 1400 illustration.

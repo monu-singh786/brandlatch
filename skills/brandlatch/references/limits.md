@@ -1,6 +1,12 @@
 # Limits, trust and privacy
 
-## What a pass means
+## Original artwork and new posters
+
+GPT Image generation is an online operation by the assistant's host and may use its allowance. Only send necessary creative instructions and specifically authorized references. The installed scripts stay offline. They never call a generation API, collect credentials, upload brand kits or require a subscription. A local image works without any generation step. Only report a model ID if it was returned or actually selected.
+
+A new poster is a reviewable draft. `verify-poster` reconstructs it from the exact brief, saved image and fonts, then compares the full output. Its receipt identifies the saved inputs and records the declared artwork source. It cannot certify authorship, reproduce a remote model's randomness or establish visual quality. The shared crop is a geometry estimate. Inspect all important features at final size.
+
+## What a locked edit pass means
 
 The tool replays an exact request from an approved baseline or designated previous output. It decodes the actual PNG and compares all three 8-bit RGB channels. A changed pixel counts once if any channel differs. Every pixel outside the requested rectangles must match its starting value. The pixels inside must match a fresh render. A visually identical result is labeled accordingly.
 

@@ -27,6 +27,7 @@ assets/examples/brief.json
 assets/examples/carousel.csv
 assets/examples/headline.json
 assets/examples/pines.png
+assets/examples/poster.json
 assets/examples/trail.json
 assets/examples/vale.png
 assets/fonts/DMSerifDisplay-OFL.txt
@@ -38,15 +39,19 @@ assets/tidefold/brand.json
 assets/tidefold/coast.png
 assets/tidefold/emblem.png
 references/brand-guide.md
+references/gpt-image.md
 references/limits.md
 references/setup.md
 requirements.txt
 scripts/brandlatch.py
 scripts/latch_core.py
+scripts/latch_gallery.py
+scripts/latch_poster.py
 scripts/latch_review.py
 scripts/latch_run.py
 scripts/latch_starter.py
 tests/test_brandlatch.py
+tests/test_posters.py
 """.split()
 
 FONT_HASHES = {
@@ -138,6 +143,29 @@ def smoke(payload):
             "Check extracted demo results.",
         )
 
+        def invoke(*parts):
+            p = subprocess.run(
+                [sys.executable, "-B", str(cli), *map(str, parts)],
+                cwd=temp,
+                capture_output=True,
+                timeout=180,
+            )
+            check(p.returncode == 0, "Extracted poster workflow could not complete.")
+            output = json.loads(p.stdout)
+            check(output.get("ok"), "Extracted poster workflow returned an error.")
+            return output
+
+        assets = temp / "brandlatch/assets/examples"
+        bounds = invoke("art-plan", "--style", "gallery", "--source", assets / "pines.png")
+        check(len(bounds["frames"]) == 4 and bounds["common_visible_percent"], "Inspect the sample crops.")
+        poster = temp / "poster check"
+        opts = ["--brief", assets / "poster.json", "--origin", "supplied"]
+        output = invoke("poster", *opts, "--out", poster)
+        checked = invoke("verify-poster", *opts, "--result", poster, "--expect", output["receipt"])
+        check(
+            checked["status"] == "draft" and len(checked["images"]) == 4, "Check extracted poster replay."
+        )
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -183,6 +211,7 @@ def main():
                 "files": len(inventory),
                 "bytes": len(payload),
                 "extracted_demo": args.smoke_test,
+                "extracted_poster": args.smoke_test,
             },
             sort_keys=True,
         )

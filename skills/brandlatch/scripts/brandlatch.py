@@ -16,6 +16,7 @@ if sys.version_info < (3, 11):
 
 try:
     from latch_core import ASSETS, VERSION, Fault, Kit, engine, require
+    from latch_poster import plan, poster
     from latch_run import check_lock, export, init_kit, lock, preview, stage
 except ImportError:
     print(
@@ -87,6 +88,28 @@ def parser():
     p.add_argument("--version", action="version", version=VERSION)
     sub = p.add_subparsers(dest="command", required=True, parser_class=Parser)
     sub.add_parser("doctor", help="Check dependencies, bundled fonts and example layouts.")
+    art = sub.add_parser("art-plan", help="Plan or check image framing without sending any data.")
+    basis = art.add_mutually_exclusive_group()
+    basis.add_argument("--style", choices=("editorial", "gallery"), help="New layout style.")
+    basis.add_argument("--lock", type=Path, help="Existing approved snapshot.")
+    art.add_argument("--field", default="scene", help="Editable image field in the lock.")
+    art.add_argument("--layout", action="append", help="Select layouts, one flag per format.")
+    art.add_argument("--expect", help="Trusted template ID.")
+    art.add_argument("--source", type=Path, help="Check an actual image after generation.")
+    draft = sub.add_parser("poster", help="Compose complete poster PNGs from a brief and a local visual.")
+    proof = sub.add_parser(
+        "verify-poster", help="Replay poster creation from the brief and source artwork."
+    )
+    for step in [draft, proof]:
+        step.add_argument(
+            "--brief", type=Path, required=True, help="Local JSON brief with a scene filename."
+        )
+        step.add_argument(
+            "--origin", choices=("supplied", "gpt-image"), required=True, help="Declared artwork origin."
+        )
+    draft.add_argument("--out", type=Path, required=True, help="New poster folder.")
+    proof.add_argument("--result", type=Path, required=True, help="Existing poster folder.")
+    proof.add_argument("--expect", help="Require this trusted poster receipt ID.")
     demo = sub.add_parser(
         "demo", help="Run an isolated fictional example and verify every resulting image."
     )
@@ -209,6 +232,10 @@ def execute(opts):
                 "layouts": sorted(kit.layouts),
                 "network": "unused",
             }
+    if action == "art-plan":
+        return plan(opts)
+    if action in ("poster", "verify-poster"):
+        return poster(opts, action == "verify-poster")
     if action == "init":
         return init_kit(opts.out, opts)
     if action == "preview":

@@ -17,7 +17,7 @@ from latch_core import (
     MAX_FILE,
     MAX_JOB,
     MAX_JSON,
-    VERSION,
+    RENDERER_VERSION,
     Fault,
     Kit,
     canonical,
@@ -460,7 +460,7 @@ def previous(path, row, kit, bases, template, expected):
     require(
         sha(canonical(receipt)) == rid
         and receipt["template"] == template
-        and receipt["version"] == VERSION,
+        and receipt["version"] == RENDERER_VERSION,
         "PARENT",
         "The previous receipt changed or belongs to another template.",
     )
@@ -585,7 +585,7 @@ def export(locked, destination, opts, verify=False):
 
 
 def replay(sink, kit, template, prior, parent, layouts, root, rows):
-    record = {"template": template, "version": VERSION, "parent": parent, "images": []}
+    record = {"template": template, "version": RENDERER_VERSION, "parent": parent, "images": []}
     for name in layouts:
         sink.emit(f"before/{name}.png", png(prior[name]), "BEFORE_CHANGED")
     for n, row, props in rows:

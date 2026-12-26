@@ -16,7 +16,10 @@ from pathlib import Path
 from PIL import Image, ImageColor, ImageDraw, ImageFont, ImageOps, features, __version__ as pillow
 from fontTools.ttLib import TTFont
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
+# New design workflows do not change the original rasterizer or receipt format.
+# Change this separately if previously approved pixels or replay semantics change.
+RENDERER_VERSION = "1.0.0"
 MAX_FILE = 32 * 1024 * 1024
 MAX_JSON = 512 * 1024
 MAX_AREA = 24_000_000
@@ -266,7 +269,7 @@ def image_data(raw, label="image", alpha=False, exact=None, png_only=False):
 def engine():
     layout = features.check("raqm")
     return {
-        "version": VERSION,
+        "version": RENDERER_VERSION,
         "pillow": pillow,
         "freetype": features.version_module("freetype2"),
         "layout": "raqm" if layout else "basic",

@@ -29,6 +29,18 @@ python "$APP" demo --out Tidefold
 
 Open `Tidefold/headline/index.html` to compare four formats. `Tidefold/carousel/index.html` shows a three-slide set. `Tidefold/next-post/index.html` shows a caption revision that preserves the new headline. The demo runs a real review, snapshot, render and replay entirely on sample data.
 
+## Try a complete new poster locally
+
+The bundled woodland illustration lets you try the whole assembly step without a generation service. The output folder must be new.
+
+```sh
+python "$APP" art-plan --style gallery --source "$SKILL/assets/examples/pines.png"
+python "$APP" poster --brief "$SKILL/assets/examples/poster.json" --origin supplied --out Poster
+python "$APP" verify-poster --brief "$SKILL/assets/examples/poster.json" --origin supplied --result Poster
+```
+
+Open `Poster/index.html` and inspect all four finished PNGs. The template remains a draft. For original generated artwork use [the GPT Image workflow](gpt-image.md). Generation uses the assistant's online tool. The scripts and offline sample need no key or remote service. Check `--version` for the skill release. The renderer version from `doctor` stays the same while existing lock behavior is compatible.
+
 ## First brand review
 
 See [the brand guide](brand-guide.md) before preparing a real brief. This example makes only the headline and note editable. Every output folder must be new.

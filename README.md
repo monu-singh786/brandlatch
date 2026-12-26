@@ -1,6 +1,6 @@
 # BrandLatch · Social Media Templates That Stay on Brand
 
-**Change the post. Keep the brand.** An open-source Agent Skill for repeatable Instagram carousels, stories, Facebook graphics and LinkedIn posts. Replace approved text or pictures and verify the resulting PNG against the exact starting design.
+**Change the post. Keep the brand.** An open-source Agent Skill for repeatable Instagram carousels, stories, Facebook graphics and LinkedIn posts. Go from a short idea to GPT Image artwork, lettering and finished posters, or replace approved text or pictures and verify the result against the exact starting design.
 
 ![The Tidefold sample changes one headline and keeps the logo, illustration and caption](docs/brandlatch-proof.png)
 
@@ -10,6 +10,7 @@ A creator who updates a weekly poster can reuse the same approved file and ask f
 
 | Common need | What BrandLatch provides |
 | --- | --- |
+| Design a new poster | Plan the subject crop across formats, generate the visual with the assistant, add exact copy locally and replay the result from saved artwork |
 | Set up once | Logo or wordmark, fonts, palette, fixed artwork, protected regions and editable fields in a reviewed local snapshot |
 | Preserve an existing design | Draw an explicit rectangle on a flat poster with the offline picker and verify unchanged decoded pixels outside it |
 | Revise a series | Ordered UTF-8 CSV, optional layout selection, explicit starting version and stable slide number for a correction |
@@ -26,11 +27,13 @@ python skills/brandlatch/scripts/brandlatch.py doctor
 python skills/brandlatch/scripts/brandlatch.py demo --out scratch-demo
 ```
 
-Open `scratch-demo/headline/index.html` to see the four formats. The fictional example also creates a carousel and a revision. Use a fresh output folder for every run. Run time needs only Python 3.11+, Pillow and fontTools. No server, remote account or API key is needed.
+Open `scratch-demo/headline/index.html` to see the four formats. The fictional example also creates a carousel and a revision. Use a fresh output folder for every run. Run time needs only Python 3.11+, Pillow and fontTools. Local rendering from supplied images needs no server, account or API key. [Original artwork generation](skills/brandlatch/references/gpt-image.md) uses the host’s online GPT Image tool and may use its allowance. Keep private brand assets local unless specifically authorized.
 
 ## Install as an Agent Skill
 
 Copy the whole [brandlatch folder](skills/brandlatch) to a new directory called `brandlatch` in your client's skills location. See [installation and example prompts](skills/brandlatch/README.md), the [Agent Skills format](https://agentskills.io/specification) and [Codex skill locations](https://developers.openai.com/codex/skills/). Keep your own projects outside the installed folder.
+
+> Use $brandlatch to make a complete poster for a woodland walk. Generate a pine forest illustration with GPT Image. Use the exact title “Into the hills.” and show me portrait and square versions.
 
 > Use $brandlatch to update only the headline on my approved Instagram post. Preserve the logo, type, photograph and footer. Show the comparison and verify the actual PNG.
 

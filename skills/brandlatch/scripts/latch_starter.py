@@ -1,4 +1,4 @@
-"""Construct a draft from one small brand brief, using the built-in four-layout family."""
+"""Construct an editable draft from a local brief and designated assets."""
 
 from pathlib import Path
 
@@ -14,8 +14,10 @@ from latch_core import (
     pretty,
     read,
     require,
+    sha,
     text_ok,
 )
+from latch_gallery import identity, starters
 
 
 def selected(value, options, label):
@@ -32,31 +34,44 @@ def selected(value, options, label):
 
 def starter(path, sink):
     base = folder(Path(path).parent, "brand brief folder")
-    brief = parse_json(read(path, MAX_JSON, "brand brief"))
+    original = read(path, MAX_JSON, "brand brief")
+    brief = parse_json(original)
     keys(
         brief,
-        ("brand", "logo", "scene", "headline", "note", "series", "category", "palette", "editable"),
-        ("fonts", "logo_mode", "layouts"),
+        ("brand", "scene", "headline", "palette", "editable"),
+        ("fonts", "logo", "logo_mode", "layouts", "style", "series", "category", "note"),
         "brand brief",
     )
     for key in ("brand", "headline", "note", "series", "category"):
-        text_ok(brief[key], 100, key)
+        if key in brief:
+            text_ok(brief[key], 100, key)
     mode = brief.get("logo_mode", "mark")
+    require(mode in ("mark", "wordmark", "type", "none"), "BRIEF", "Choose mark, wordmark, type or none.")
+    needs_logo = mode in ("mark", "wordmark")
     require(
-        mode in ("mark", "wordmark"), "BRIEF", "Choose a symbol with a brand name, or a complete wordmark."
+        ("logo" in brief) == needs_logo,
+        "BRIEF",
+        "Supply a logo for mark or wordmark. Omit it for type or none.",
     )
     palette = keys(brief["palette"], ("ink", "paper", "accent"), where="palette")
     spec = parse_json(read(ASSETS / "tidefold" / "brand.json", MAX_JSON))
+    style = brief.get("style", "editorial")
+    spec["layouts"] = starters(style)
     spec["brand"] = brief["brand"]
     spec["palette"] = {key: palette[key] for key in ("ink", "paper", "accent")}
     layouts = selected(brief.get("layouts", list(spec["layouts"])), spec["layouts"], "formats")
+    if "note" not in brief:
+        del spec["fields"]["note"]
     editable = selected(brief["editable"], spec["fields"], "editable fields")
     spec["layouts"] = {name: spec["layouts"][name] for name in layouts}
     # Only copy designated artwork. Normalizing it removes source metadata in the new kit.
-    for key in ("logo", "scene"):
+    origin = {"brief": sha(original)}
+    for key in ("logo", "scene") if needs_logo else ("scene",):
         source = local(base, brief[key])
         require(source.suffix.lower() in (".png", ".jpg", ".jpeg"), "IMAGE", "Use a PNG or JPEG.")
-        im = image_data(read(source, label=key), key, alpha=(key == "logo"))
+        source_raw = read(source, label=key)
+        origin[key] = sha(source_raw)
+        im = image_data(source_raw, key, alpha=(key == "logo"))
         if key == "logo" and im.mode == "RGBA":
             require(im.getchannel("A").getbbox() is not None, "IMAGE", "The logo is fully transparent.")
         sink.emit(key + ".png", png(im))
@@ -77,18 +92,14 @@ def starter(path, sink):
             sink.emit(file, read(ASSETS / file))
     for name, layout in spec["layouts"].items():
         items = layout["fixed"]
-        logo, title = items[:2]
-        logo["image"] = "logo.png"
-        if mode == "wordmark":
-            logo["box"][2] = 475 if name == "landscape" else 420
-            logo["focus"] = [0, 50]
-        else:
-            title["text"] = brief["brand"]
-        if name == "landscape":
+        signature = identity(brief, name, items)
+        if style == "gallery":
+            series, rule, category = items[2:]
+        elif name == "landscape":
             rule, series, _ = items[2:]
             category = dict(
                 type="text",
-                text=brief["category"],
+                text=brief.get("category", ""),
                 font="sans",
                 size=21,
                 color="accent",
@@ -97,11 +108,21 @@ def starter(path, sink):
             )
         else:
             series, rule, _, category = items[2:]
-            category["text"] = brief["category"]
             category["color"] = "accent"
             category["box"][2] = 952
             layout["slots"]["note"]["box"][2] = 952
-        series["text"] = brief["series"]
+        category["text"] = brief.get("category", "")
+        series["text"] = brief.get("series", "")
         series["color"] = "accent"
-        layout["fixed"] = [logo] + ([title] if mode == "mark" else []) + [series, rule, category]
+        if "category" not in brief and style == "gallery" and name != "landscape":
+            layout["slots"]["note"]["box"][2] = 960
+        if "note" not in brief:
+            del layout["slots"]["note"]
+        layout["fixed"] = (
+            signature
+            + ([series] if "series" in brief else [])
+            + [rule]
+            + ([category] if "category" in brief else [])
+        )
     sink.emit("brand.json", pretty(spec))
+    return origin

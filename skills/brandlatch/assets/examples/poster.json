@@ -1,0 +1,16 @@
+{
+  "brand": "Vale",
+  "style": "gallery",
+  "logo_mode": "type",
+  "scene": "pines.png",
+  "headline": "Into the hills.",
+  "note": "A quiet woodland walk",
+  "series": "TRAIL SERIES  /  01",
+  "category": "EXPLORE",
+  "palette": {
+    "paper": "#102D2D",
+    "ink": "#FFF2D8",
+    "accent": "#FEC389"
+  },
+  "editable": ["headline", "note", "scene"]
+}
