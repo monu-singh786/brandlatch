@@ -2,9 +2,19 @@
 
 **Product poster and social media carousel design with GPT Image, supplied photos and reusable brand rules.** Choose your own visual direction, review one real product and reuse the same logo, typography and placement across the set.
 
+[Download the skill](https://github.com/monu-singh786/brandlatch/releases/download/v1.4.0/brandlatch-1.4.0.zip) · [Download the MCP bundle](https://github.com/monu-singh786/brandlatch/releases/download/v1.4.0/brandlatch-local-mcp-1.4.0.zip) · [Installation and checksums](https://github.com/monu-singh786/brandlatch/releases/tag/v1.4.0) · [Report a problem](https://github.com/monu-singh786/brandlatch/issues)
+
 ![Six distinct ice cream sandwich posters with consistent typography and positioning](docs/brandlatch-proof.png)
 
 *Fictional campaign. GPT Image created the six product visuals and wordmark. BrandLatch applied one approved type layout and verified the six exports locally.*
+
+## Install in Codex
+
+If you have no existing BrandLatch installation, ask Codex to run its built-in skill installer.
+
+> Use $skill-installer to install https://github.com/monu-singh786/brandlatch/tree/v1.4.0/skills/brandlatch. Check for an existing copy first. Set up Python 3.11 or newer and the two pinned dependencies in a fresh virtual environment outside the skill. Run the BrandLatch doctor and show me the fictional product examples.
+
+Start a fresh chat after installation and use `$brandlatch`. For a manual setup, follow the [skill guide](skills/brandlatch/README.md). The [desktop MCP bundle](mcp/README.md) already includes the skill. Choose one download.
 
 ## Start with your products
 
@@ -54,3 +64,5 @@ The optional picker test needs desktop Chrome or Chromium. Packaging tests extra
 The checks cover local decoded pixels, reviewed regions, file identities and declared rules. A person still verifies the visual style, labels, font rights, claims and real-world fit. A flat image cannot guarantee reconstruction of arbitrary lettering or hidden layers. New art through GPT Image is online and may use the host's allowance. The renderer and local server have no upload or posting function.
 
 [Scope and privacy](skills/brandlatch/references/limits.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE) · [Artwork and font notices](skills/brandlatch/NOTICE.md)
+
+BrandLatch is maintained by **Kusala AI Studio**. [Support](https://github.com/monu-singh786/brandlatch/issues) · [Privacy policy](PRIVACY.md) · [Terms of use](TERMS.md)
