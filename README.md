@@ -11,6 +11,7 @@ A creator who updates a weekly poster can reuse the same approved file and ask f
 | Common need | What BrandLatch provides |
 | --- | --- |
 | Design a new poster | Plan the subject crop across formats, generate the visual with the assistant, add exact copy locally and replay the result from saved artwork |
+| Place type on a full image | Test six positions, keep text away from reserved subject areas and lock the reviewed layout before future revisions |
 | Set up once | Logo or wordmark, fonts, palette, fixed artwork, protected regions and editable fields in a reviewed local snapshot |
 | Preserve an existing design | Draw an explicit rectangle on a flat poster with the offline picker and verify unchanged decoded pixels outside it |
 | Revise a series | Ordered UTF-8 CSV, optional layout selection, explicit starting version and stable slide number for a correction |
@@ -32,6 +33,8 @@ Open `scratch-demo/headline/index.html` to see the four formats. The fictional e
 ## Install as an Agent Skill
 
 Copy the whole [brandlatch folder](skills/brandlatch) to a new directory called `brandlatch` in your client's skills location. See [installation and example prompts](skills/brandlatch/README.md), the [Agent Skills format](https://agentskills.io/specification) and [Codex skill locations](https://developers.openai.com/codex/skills/). Keep your own projects outside the installed folder.
+
+> Use $brandlatch to design a full-bleed poster for a new drink. Generate a dramatic citrus photograph with GPT Image. Keep the whole glass visible and place my exact headline where it reads clearly.
 
 > Use $brandlatch to make a complete poster for a woodland walk. Generate a pine forest illustration with GPT Image. Use the exact title “Into the hills.” and show me portrait and square versions.
 

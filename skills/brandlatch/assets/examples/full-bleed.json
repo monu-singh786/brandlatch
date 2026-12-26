@@ -1,0 +1,13 @@
+{
+  "brand": "Vale",
+  "style": "full-bleed",
+  "logo_mode": "none",
+  "placement": "auto",
+  "keep_clear": {"portrait": [[0,300,1080,1050]]},
+  "scene": "pines.png",
+  "headline": "Step",
+  "emphasis": "outside.",
+  "palette": {"paper":"#F3E3CD","ink":"#081F20","accent":"#62221B"},
+  "editable": ["headline", "emphasis"],
+  "layouts": ["portrait"]
+}

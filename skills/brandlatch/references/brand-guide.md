@@ -4,7 +4,7 @@ The ordinary workflow starts from one approved brief. The skill can prepare the 
 
 ## Route A · A small brief for a new social series
 
-Choose one of two design families, each available in four formats. A compact brief lives beside its local artwork, optional logo and optional licensed fonts. The [complete fictional example](../assets/examples/brief.json) is ready for `init --brand-kit`.
+Choose one of three design families. All support four formats. A compact brief lives beside its local artwork, optional logo and optional licensed fonts. The [complete fictional example](../assets/examples/brief.json) is ready for `init --brand-kit`.
 
 ```json
 {
@@ -30,6 +30,35 @@ Choose one of two design families, each available in four formats. A compact bri
 - Optional layouts are portrait 1080 × 1350, square 1080 × 1080, story 1080 × 1920, landscape 1200 × 628. These are starting canvas sizes. Check the destination's current safe area and crop before posting.
 - The image slot crops to cover each frame. Choose one image large enough for every requested slot, or give distinct designs separate kits. The starting image in this example is a 1400 × 1400 illustration.
 - If your logo or copy does not fit, change the draft's geometry before approval or present an alternative layout. A preview is required before it becomes an approved template.
+
+## Continuous artwork
+
+Use `"style": "full-bleed"` to place editable lettering directly on a single photograph or illustration. The supplied scene covers the entire canvas. Generate a new visual with [GPT Image](gpt-image.md) when the creative brief calls for original artwork. Keep the focal subject on one side and generous clear space on the other. Inspect the source visually. This design works well with an object study, a product photograph or an original illustration.
+
+The [woodland brief](../assets/examples/full-bleed.json) is a runnable demonstration. It reserves the entire area below the sky so the title stays clear of the illustrated landscape. For a new campaign keep the composition, copy and brand identity original.
+
+```json
+{
+  "brand": "Vale",
+  "style": "full-bleed",
+  "logo_mode": "none",
+  "scene": "pines.png",
+  "placement": "auto",
+  "keep_clear": {"portrait": [[0,300,1080,1050]]},
+  "headline": "Step",
+  "emphasis": "outside.",
+  "palette": {"paper":"#F3E3CD","ink":"#081F20","accent":"#62221B"},
+  "editable": ["headline","emphasis"],
+  "layouts": ["portrait"]
+}
+```
+
+- The default format is `portrait`. Use `layouts` to request additional sizes. Use `art-plan --style full-bleed` with matching `--layout` flags and the actual `--source` before rendering. It estimates the visible crop. Review each crop separately. A different format may need different art.
+- `keep_clear` lists optional rectangles per selected format. Use `[left, top, width, height]` in final canvas pixels after cropping. Mark the product, a face or other indispensable area. The complete lettering and logo boxes must stay outside each rectangle. The assistant can identify these from the visible art. The script does not recognize objects.
+- `placement` defaults to `auto`. It checks six positions and picks a readable one. Choose `top-left`, `top-right`, `middle-left`, `middle-right`, `bottom-left` or `bottom-right` to require it. `headline_size` pins a specific integer size from 40 to 190 pixels. Without a pin the first draft tries a range of sizes, beginning with the largest. Confirm the result before locking.
+- Keep the headline to one or two short lines. Use a single optional `emphasis` line in the accent color. An optional `note` supports one or two lines. Use `\n` to specify a line break in a JSON string. Optional `series` and `category` labels and the brand remain fixed. `sans` supplies the main lettering, `display` the typed identity. The `paper` value remains part of the palette. No solid panel covers the picture.
+- Choose only the text fields that may change under `editable`. The background, sizes and positions freeze on approval. A new scene needs its own review. Use a separate picture frame in `gallery` or `editorial` when the picture itself should be an editable field.
+- `CONTRAST` means the lettering could collide with light or dark parts of the image. `PROTECTED` means that no fitting position avoids the reserved areas. Preserve protected regions. Try new framing, an approved color change or a separate panel. Never bypass a lock just to make text fit.
 
 ## Route B · Existing PNG or JPEG
 

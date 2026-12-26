@@ -17,6 +17,7 @@ from latch_core import (
     sha,
     text_ok,
 )
+from latch_bleed import compose, frames
 from latch_gallery import identity, starters
 
 
@@ -39,10 +40,23 @@ def starter(path, sink):
     keys(
         brief,
         ("brand", "scene", "headline", "palette", "editable"),
-        ("fonts", "logo", "logo_mode", "layouts", "style", "series", "category", "note"),
+        (
+            "fonts",
+            "logo",
+            "logo_mode",
+            "layouts",
+            "style",
+            "series",
+            "category",
+            "note",
+            "placement",
+            "emphasis",
+            "headline_size",
+            "keep_clear",
+        ),
         "brand brief",
     )
-    for key in ("brand", "headline", "note", "series", "category"):
+    for key in ("brand", "headline", "note", "series", "category", "emphasis"):
         if key in brief:
             text_ok(brief[key], 100, key)
     mode = brief.get("logo_mode", "mark")
@@ -56,10 +70,22 @@ def starter(path, sink):
     palette = keys(brief["palette"], ("ink", "paper", "accent"), where="palette")
     spec = parse_json(read(ASSETS / "tidefold" / "brand.json", MAX_JSON))
     style = brief.get("style", "editorial")
-    spec["layouts"] = starters(style)
+    full = style == "full-bleed"
+    require(
+        full or not any(k in brief for k in ("placement", "emphasis", "headline_size", "keep_clear")),
+        "BRIEF",
+        "Placement, emphasis, headline size and keep-clear areas belong to a full-bleed brief.",
+    )
+    spec["layouts"] = frames() if full else starters(style)
     spec["brand"] = brief["brand"]
     spec["palette"] = {key: palette[key] for key in ("ink", "paper", "accent")}
-    layouts = selected(brief.get("layouts", list(spec["layouts"])), spec["layouts"], "formats")
+    layouts = selected(
+        brief.get("layouts", ["portrait"] if full else list(spec["layouts"])), spec["layouts"], "formats"
+    )
+    if full:
+        del spec["fields"]["scene"]
+        if "emphasis" in brief:
+            spec["fields"]["emphasis"] = {"type": "text", "max_chars": 32}
     if "note" not in brief:
         del spec["fields"]["note"]
     editable = selected(brief["editable"], spec["fields"], "editable fields")
@@ -74,7 +100,10 @@ def starter(path, sink):
         im = image_data(source_raw, key, alpha=(key == "logo"))
         if key == "logo" and im.mode == "RGBA":
             require(im.getchannel("A").getbbox() is not None, "IMAGE", "The logo is fully transparent.")
-        sink.emit(key + ".png", png(im))
+        if key == "scene" and full:
+            artwork = im
+        else:
+            sink.emit(key + ".png", png(im))
     for key, value in spec["fields"].items():
         value["default"] = "scene.png" if key == "scene" else brief[key]
         value["editable"] = key in editable
@@ -90,6 +119,14 @@ def starter(path, sink):
     else:
         for file in [*spec["fonts"].values(), "fonts/DMSerifDisplay-OFL.txt", "fonts/Lato-OFL.txt"]:
             sink.emit(file, read(ASSETS / file))
+    if full:
+        fonts = {
+            key: read(local(sink.root, filename), 12 * 1024 * 1024, "font")
+            for key, filename in spec["fonts"].items()
+        }
+        details = compose(brief, spec, fonts, artwork, sink)
+        sink.emit("brand.json", pretty(spec))
+        return origin, details
     for name, layout in spec["layouts"].items():
         items = layout["fixed"]
         signature = identity(brief, name, items)
@@ -125,4 +162,4 @@ def starter(path, sink):
             + ([category] if "category" in brief else [])
         )
     sink.emit("brand.json", pretty(spec))
-    return origin
+    return origin, None

@@ -8,6 +8,8 @@ Turn one idea into a finished poster with GPT Image artwork or your own photo, p
 
 > Use $brandlatch to make a complete Instagram poster for a fictional coastal print series. Generate a lighthouse at sunset with the latest GPT Image available. Write a short title, choose the colors, add the name Westhaven and export portrait and Story versions.
 
+> Use $brandlatch to create a full-bleed drink poster. Use GPT Image for a sparkling citrus soda against plum. Keep the glass clear and add editable, high-contrast words on the quiet side.
+
 > Use $brandlatch to show me the fictional Tidefold example. Change only the headline to “Follow the tide.” and show the portrait before and after. Tell me if any pixels moved outside the headline.
 
 > Use $brandlatch to prepare a reusable template from my logo, licensed fonts, brand colors and photo. Only the headline and photo should change. Show me the four formats before locking them.
@@ -38,6 +40,7 @@ Open `BrandLatchTrial/headline/index.html`. Compare the pictures. The demo also 
 | I have | Use |
 | --- | --- |
 | A poster idea without a photo | [Generate the visual, add exact text and verify the poster](references/gpt-image.md) or try the [offline example](references/setup.md#try-a-complete-new-poster-locally) |
+| Text directly on a photograph or illustration | [Full-bleed layout](references/brand-guide.md#continuous-artwork), protected subject areas and a [runnable brief](assets/examples/full-bleed.json) |
 | Logo, colors, copy and artwork | [One-time brief](references/brand-guide.md#route-a--a-small-brief-for-a-new-social-series) and the [fictional Vale example](assets/examples/brief.json) |
 | An existing flat JPEG or PNG | [Offline area picker](assets/area-picker.html) and [poster instructions](references/brand-guide.md#route-b--existing-png-or-jpeg) |
 | A precise design system | [Layout rules](references/brand-guide.md#route-c--exact-layout-rules) and [full template](assets/tidefold/brand.json) |

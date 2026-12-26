@@ -6,6 +6,12 @@ GPT Image generation is an online operation by the assistant's host and may use 
 
 A new poster is a reviewable draft. `verify-poster` reconstructs it from the exact brief, saved image and fonts, then compares the full output. Its receipt identifies the saved inputs and records the declared artwork source. It cannot certify authorship, reproduce a remote model's randomness or establish visual quality. The shared crop is a geometry estimate. Inspect all important features at final size.
 
+## Lettering on a full image
+
+The full-bleed starter estimates background brightness from the sRGB artwork. It checks the entire proposed text rectangle, including space for later edits. It expands the measured lightness range for rounding and requires an estimated contrast of at least 3 to 1 at 50 px or larger and 4.5 to 1 for smaller lettering. These are internal layout checks. They do not certify accessibility or guarantee mobile legibility. The background can pass and still obscure a subject. Mark important areas with `keep_clear` and inspect all actual renders.
+
+Automatic placement considers six anchors and a bounded size range when composing a new draft. Unusual compositions can require a custom template. It does not identify people, detect brand ownership, assess contrast inside a logo or automatically recolor a picture. A locked full-bleed background stays fixed. Exact edits are limited to the approved text fields.
+
 ## What a locked edit pass means
 
 The tool replays an exact request from an approved baseline or designated previous output. It decodes the actual PNG and compares all three 8-bit RGB channels. A changed pixel counts once if any channel differs. Every pixel outside the requested rectangles must match its starting value. The pixels inside must match a fresh render. A visually identical result is labeled accordingly.

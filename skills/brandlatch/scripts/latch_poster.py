@@ -13,16 +13,19 @@ from tempfile import TemporaryDirectory
 from latch_core import (
     MAX_AREA,
     MAX_CANVAS,
+    MAX_JSON,
     VERSION,
     Kit,
     canonical,
     image_data,
     local,
+    parse_json,
     pretty,
     read,
     require,
     sha,
 )
+from latch_bleed import frames as full_frames
 from latch_gallery import starters
 from latch_review import page, plate
 from latch_run import Sink, check_lock, complete, make_preview, stage
@@ -67,9 +70,10 @@ def plan(opts):
         candidates = kit.layouts
     else:
         require(opts.expect is None, "OPTIONS", "Use a trusted ID only with an existing lock.")
-        require(opts.field == "scene", "FIELD", "Both starter families use the scene image field.")
-        candidates = starters(opts.style or "editorial")
-    names = selected(opts.layout or sorted(candidates), candidates, "layouts")
+        require(opts.field == "scene", "FIELD", "Starter designs use the scene image field.")
+        candidates = full_frames() if opts.style == "full-bleed" else starters(opts.style or "editorial")
+    bleed = opts.style == "full-bleed"
+    names = selected(opts.layout or (["portrait"] if bleed else sorted(candidates)), candidates, "layouts")
     slots = {name: candidates[name]["slots"][opts.field] for name in names}
     exact = {tuple(slot["box"][2:]) for slot in slots.values() if slot.get("fit") == "exact"}
     require(len(exact) <= 1, "FRAMES", "Exact image dimensions conflict. Prepare each format separately.")
@@ -107,19 +111,22 @@ def plan(opts):
         "frames": frames,
         "common_visible_percent": shared,
         "coordinates": "left, top, right, bottom",
-        "guidance": "Keep the whole subject inside the common crop with breathing room. No lettering or logos."
+        "guidance": "Use one continuous image with a quiet left or right side. Keep subjects off that side. No lettering or logos."
+        if bleed and shared
+        else "Keep the whole subject inside the common crop with breathing room. No lettering or logos."
         if shared
         else "No shared visible area. Use separate images for these formats.",
     }
 
 
-def build(brief, origin, root):
+def build(brief, origin, root, version=VERSION):
     """Make a complete, reviewable draft. No call to lock and no implicit design approval."""
     draft = root / "draft"
     review = root / "review"
     draft.mkdir()
     review.mkdir()
-    source = starter(brief, Sink(draft))
+    source, composition = starter(brief, Sink(draft))
+    require(not composition or version == VERSION, "WRONG_POSTER", "Check the full-bleed poster version.")
     kit = Kit(draft)
     design = make_preview(kit, Sink(review))
     rows = []
@@ -127,12 +134,28 @@ def build(brief, origin, root):
         w, h = layout["size"]
         art = plate(f"review/baseline/{name}.png", "Finished PNG")
         mask = plate(f"review/zones/{name}.png", "Editable areas")
-        rows.append((name, f"<p>{w} × {h} px</p><div class='grid'>{art}{mask}</div>"))
+        detail = ""
+        if composition:
+            d = composition[name]
+            detail = (
+                f"<p>Text at {d['placement'].replace('-', ' ')} · {d['headline_px']} px headline · "
+                f"estimated minimum contrast {d['estimated_min_contrast']:.2f} to 1</p>"
+            )
+            if d["protected_regions"]:
+                detail += f"<p>Keep-clear areas respected · {d['protected_regions']}</p>"
+            if d["inspect_logo"]:
+                detail += (
+                    "<p>Inspect the supplied logo separately. The contrast check covers lettering only.</p>"
+                )
+            detail += f'<p><a href="draft/backgrounds/{name}.png">Inspect the background without lettering ↗</a></p>'
+        rows.append((name, f"<p>{w} × {h} px</p>{detail}<div class='grid'>{art}{mask}</div>"))
     label = "GPT Image artwork" if origin == "gpt-image" else "Supplied artwork"
     summary = (
         f"{label} was selected as the source. The poster was assembled locally from the saved artwork and copy. "
         "Inspect the PNGs before sharing. This draft has no approved baseline yet."
     )
+    if composition:
+        summary += " Text placement was checked against the saved background. Review the subject and any logo by eye."
     sink = Sink(root)
     sink.emit(
         "index.html",
@@ -140,7 +163,7 @@ def build(brief, origin, root):
     )
     record = {
         "schema": 1,
-        "package": VERSION,
+        "package": version,
         "status": "draft",
         "artwork_origin_declared": origin,
         "source_sha256": source,
@@ -148,6 +171,8 @@ def build(brief, origin, root):
         "outputs": design["baseline"],
         "images": [f"review/baseline/{name}.png" for name in sorted(kit.layouts)],
     }
+    if composition:
+        record["composition"] = composition
     record["receipt_id"] = sha(canonical(record))
     sink.emit("poster.json", pretty(record))
     return record
@@ -156,10 +181,19 @@ def build(brief, origin, root):
 def poster(opts, verify=False):
     if verify:
         actual = complete(opts.result, "poster")
+        version = VERSION
+        saved = parse_json(read(local(actual, "poster.json"), MAX_JSON, "poster receipt"))
+        if isinstance(saved, dict) and saved.get("package") == "1.1.0":
+            require(
+                opts.expect and opts.expect == saved.get("receipt_id"),
+                "WRONG_POSTER",
+                "Use the separately saved 1.1.0 receipt ID to recheck an earlier poster.",
+            )
+            version = "1.1.0"
         # Reconstruct from the original brief and external files, never the poster's own draft.
         with TemporaryDirectory(prefix="brandlatch-verify-") as d:
             expected = Path(d)
-            record = build(opts.brief, opts.origin, expected)
+            record = build(opts.brief, opts.origin, expected, version)
             compare = Sink(actual, compare=True)
             for path in sorted(expected.rglob("*")):
                 if path.is_file():
@@ -185,5 +219,6 @@ def poster(opts, verify=False):
         "template": record["template"],
         "status": "draft",
         "images": record["images"],
+        **({"composition": record["composition"]} if "composition" in record else {}),
         "review": "index.html",
     }

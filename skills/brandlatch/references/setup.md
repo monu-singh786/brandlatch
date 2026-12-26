@@ -41,6 +41,16 @@ python "$APP" verify-poster --brief "$SKILL/assets/examples/poster.json" --origi
 
 Open `Poster/index.html` and inspect all four finished PNGs. The template remains a draft. For original generated artwork use [the GPT Image workflow](gpt-image.md). Generation uses the assistant's online tool. The scripts and offline sample need no key or remote service. Check `--version` for the skill release. The renderer version from `doctor` stays the same while existing lock behavior is compatible.
 
+## Try type directly on the artwork
+
+```sh
+python "$APP" art-plan --style full-bleed --source "$SKILL/assets/examples/pines.png"
+python "$APP" poster --brief "$SKILL/assets/examples/full-bleed.json" --origin supplied --out Woodland
+python "$APP" verify-poster --brief "$SKILL/assets/examples/full-bleed.json" --origin supplied --result Woodland
+```
+
+Open `Woodland/index.html` and check the protected illustration, final type size and contrast estimate. Change wording in a fresh draft until it works at phone size. See [continuous artwork](brand-guide.md#continuous-artwork) for the available rules. When replaying a 1.1.0 poster with 1.2.0, supply the original saved receipt ID using `--expect`.
+
 ## First brand review
 
 See [the brand guide](brand-guide.md) before preparing a real brief. This example makes only the headline and note editable. Every output folder must be new.

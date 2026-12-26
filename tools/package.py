@@ -25,6 +25,7 @@ agents/openai.yaml
 assets/area-picker.html
 assets/examples/brief.json
 assets/examples/carousel.csv
+assets/examples/full-bleed.json
 assets/examples/headline.json
 assets/examples/pines.png
 assets/examples/poster.json
@@ -44,6 +45,7 @@ references/limits.md
 references/setup.md
 requirements.txt
 scripts/brandlatch.py
+scripts/latch_bleed.py
 scripts/latch_core.py
 scripts/latch_gallery.py
 scripts/latch_poster.py
@@ -51,6 +53,7 @@ scripts/latch_review.py
 scripts/latch_run.py
 scripts/latch_starter.py
 tests/test_brandlatch.py
+tests/test_bleed.py
 tests/test_posters.py
 """.split()
 
@@ -165,6 +168,11 @@ def smoke(payload):
         check(
             checked["status"] == "draft" and len(checked["images"]) == 4, "Check extracted poster replay."
         )
+        full = temp / "full image test"
+        request = ["--brief", assets / "full-bleed.json", "--origin", "supplied"]
+        result = invoke("poster", *request, "--out", full)
+        proof = invoke("verify-poster", *request, "--result", full, "--expect", result["receipt"])
+        check(proof["composition"]["portrait"]["protected_regions"] == 1, "Check the protected scene.")
 
 
 def main():
@@ -212,6 +220,7 @@ def main():
                 "bytes": len(payload),
                 "extracted_demo": args.smoke_test,
                 "extracted_poster": args.smoke_test,
+                "extracted_full_bleed": args.smoke_test,
             },
             sort_keys=True,
         )

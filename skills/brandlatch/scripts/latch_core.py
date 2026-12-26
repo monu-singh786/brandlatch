@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image, ImageColor, ImageDraw, ImageFont, ImageOps, features, __version__ as pillow
 from fontTools.ttLib import TTFont
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 # New design workflows do not change the original rasterizer or receipt format.
 # Change this separately if previously approved pixels or replay semantics change.
 RENDERER_VERSION = "1.0.0"

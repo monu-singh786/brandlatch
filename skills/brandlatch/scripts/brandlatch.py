@@ -90,7 +90,7 @@ def parser():
     sub.add_parser("doctor", help="Check dependencies, bundled fonts and example layouts.")
     art = sub.add_parser("art-plan", help="Plan or check image framing without sending any data.")
     basis = art.add_mutually_exclusive_group()
-    basis.add_argument("--style", choices=("editorial", "gallery"), help="New layout style.")
+    basis.add_argument("--style", choices=("editorial", "gallery", "full-bleed"), help="New layout style.")
     basis.add_argument("--lock", type=Path, help="Existing approved snapshot.")
     art.add_argument("--field", default="scene", help="Editable image field in the lock.")
     art.add_argument("--layout", action="append", help="Select layouts, one flag per format.")
