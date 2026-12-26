@@ -25,6 +25,7 @@ agents/openai.yaml
 assets/area-picker.html
 assets/examples/brief.json
 assets/examples/carousel.csv
+assets/examples/flat-edit.json
 assets/examples/full-bleed.json
 assets/examples/headline.json
 assets/examples/pines.png
@@ -42,19 +43,25 @@ assets/tidefold/emblem.png
 references/brand-guide.md
 references/gpt-image.md
 references/limits.md
+references/revisions.md
 references/setup.md
 requirements.txt
 scripts/brandlatch.py
 scripts/latch_bleed.py
 scripts/latch_core.py
 scripts/latch_gallery.py
+scripts/latch_ink.py
+scripts/latch_master.py
 scripts/latch_poster.py
 scripts/latch_review.py
+scripts/latch_revision.py
 scripts/latch_run.py
 scripts/latch_starter.py
+scripts/latch_type.py
 tests/test_brandlatch.py
 tests/test_bleed.py
 tests/test_posters.py
+tests/test_revisions.py
 """.split()
 
 FONT_HASHES = {
@@ -173,6 +180,22 @@ def smoke(payload):
         result = invoke("poster", *request, "--out", full)
         proof = invoke("verify-poster", *request, "--result", full, "--expect", result["receipt"])
         check(proof["composition"]["portrait"]["protected_regions"] == 1, "Check the protected scene.")
+        before = temp / "sample run" / "lock" / "baseline" / "portrait.png"
+        pinned = temp / "frozen master"
+        master = invoke("freeze", "--source", before, "--origin", "supplied", "--out", pinned)
+        anchor = ["--master", pinned, "--expect", master["master"]]
+        invoke("check-master", *anchor, "--source", before)
+        job = [*anchor, "--request", assets / "flat-edit.json", "--only", "headline"]
+        revised = temp / "flat update"
+        revision = invoke("revise", *job, "--out", revised)
+        verified = invoke("verify-revision", *job, "--result", revised, "--receipt", revision["receipt"])
+        reference = temp / "sample run" / "headline" / "images" / "01-post--portrait.png"
+        check(
+            verified["outside"] == 0
+            and verified["treatment"]["method"] == "matched-font"
+            and reference.read_bytes() == (revised / verified["image"]).read_bytes(),
+            "The extracted flat edit differs from the layered reference.",
+        )
 
 
 def main():
@@ -221,6 +244,7 @@ def main():
                 "extracted_demo": args.smoke_test,
                 "extracted_poster": args.smoke_test,
                 "extracted_full_bleed": args.smoke_test,
+                "extracted_flat_revision": args.smoke_test,
             },
             sort_keys=True,
         )

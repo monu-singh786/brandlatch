@@ -26,6 +26,7 @@ from latch_core import (
     sha,
 )
 from latch_bleed import frames as full_frames
+from latch_master import snapshot
 from latch_gallery import starters
 from latch_review import page, plate
 from latch_run import Sink, check_lock, complete, make_preview, stage
@@ -126,7 +127,7 @@ def build(brief, origin, root, version=VERSION):
     draft.mkdir()
     review.mkdir()
     source, composition = starter(brief, Sink(draft))
-    require(not composition or version == VERSION, "WRONG_POSTER", "Check the full-bleed poster version.")
+    require(not composition or version != "1.1.0", "WRONG_POSTER", "Check the full-bleed poster version.")
     kit = Kit(draft)
     design = make_preview(kit, Sink(review))
     rows = []
@@ -173,6 +174,17 @@ def build(brief, origin, root, version=VERSION):
     }
     if composition:
         record["composition"] = composition
+    if version == VERSION and origin == "gpt-image":
+        # Preserve the actual output of each new composition. A frozen picture
+        # grants no editing rights and leaves the layout at draft status.
+        record["masters"] = {}
+        for name in sorted(kit.layouts):
+            data = read(review / "baseline" / (name + ".png"), MAX_CANVAS * 4, "finished poster")
+            master = snapshot(
+                image_data(data, "finished poster", png_only=True), "composed", sha(data), encoded=data
+            )
+            master.emit(sink, f"masters/{name}/")
+            record["masters"][name] = master.id
     record["receipt_id"] = sha(canonical(record))
     sink.emit("poster.json", pretty(record))
     return record
@@ -183,13 +195,13 @@ def poster(opts, verify=False):
         actual = complete(opts.result, "poster")
         version = VERSION
         saved = parse_json(read(local(actual, "poster.json"), MAX_JSON, "poster receipt"))
-        if isinstance(saved, dict) and saved.get("package") == "1.1.0":
+        if isinstance(saved, dict) and saved.get("package") in ("1.1.0", "1.2.0"):
             require(
                 opts.expect and opts.expect == saved.get("receipt_id"),
                 "WRONG_POSTER",
-                "Use the separately saved 1.1.0 receipt ID to recheck an earlier poster.",
+                "Use the separately saved receipt ID to recheck an earlier poster.",
             )
-            version = "1.1.0"
+            version = saved["package"]
         # Reconstruct from the original brief and external files, never the poster's own draft.
         with TemporaryDirectory(prefix="brandlatch-verify-") as d:
             expected = Path(d)
@@ -219,6 +231,7 @@ def poster(opts, verify=False):
         "template": record["template"],
         "status": "draft",
         "images": record["images"],
+        **({"masters": record["masters"]} if "masters" in record else {}),
         **({"composition": record["composition"]} if "composition" in record else {}),
         "review": "index.html",
     }

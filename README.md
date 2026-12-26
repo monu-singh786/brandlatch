@@ -13,7 +13,9 @@ A creator who updates a weekly poster can reuse the same approved file and ask f
 | Design a new poster | Plan the subject crop across formats, generate the visual with the assistant, add exact copy locally and replay the result from saved artwork |
 | Place type on a full image | Test six positions, keep text away from reserved subject areas and lock the reviewed layout before future revisions |
 | Set up once | Logo or wordmark, fonts, palette, fixed artwork, protected regions and editable fields in a reviewed local snapshot |
-| Preserve an existing design | Draw an explicit rectangle on a flat poster with the offline picker and verify unchanged decoded pixels outside it |
+| Keep the first GPT poster | Automatically save a protected original, check its ID and start the next edit from the chosen version |
+| Match type on a flat PNG or JPEG | Reproduce the old line with a matching font, reuse original letter pixels or isolate a visually matched proposal |
+| Change a single detail | Test changes against an ink mask, precise polygon or black and white selection, including protected space inside the box |
 | Revise a series | Ordered UTF-8 CSV, optional layout selection, explicit starting version and stable slide number for a correction |
 | Stop silent drift | Missing glyphs, unavailable typefaces, text overflow, edits outside the agreed scope and changed assets stop the job |
 | Share safely | Separate final PNGs, change maps, local comparison pages and replay receipts |
@@ -42,7 +44,7 @@ Copy the whole [brandlatch folder](skills/brandlatch) to a new directory called 
 
 ## Bring a real brand
 
-Read [the one-time brief and layout guide](skills/brandlatch/references/brand-guide.md). The built-in designs are starting points for review. You can define custom pixel dimensions and fixed artwork. For a flat poster use the [offline area picker](skills/brandlatch/assets/area-picker.html) on your computer. It requires an explicit solid cover for text. Choose a clean background for textured areas. There is no hidden-layer reconstruction.
+Read [the one-time brief and layout guide](skills/brandlatch/references/brand-guide.md). Define custom pixel dimensions and fixed artwork. For a completed poster, [protect the original and change one detail](skills/brandlatch/references/revisions.md). For a whole replaceable rectangle use the [offline area picker](skills/brandlatch/assets/area-picker.html). The assistant selects the field and checks the actual design. Exact letter reuse depends on the available shapes and fonts. New GPT lettering needs visual review. Hidden layers cannot be recovered from a flat image.
 
 ## Verify locally
 

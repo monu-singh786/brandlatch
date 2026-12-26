@@ -82,7 +82,7 @@ def plate(path, label):
     )
 
 
-def page(brand, title, instructions, sections, digest, record):
+def page(brand, title, instructions, sections, digest, record, id_label="Template"):
     jump = " ".join(
         f'<a href="#p{idx}">{escape(title_)}</a>' for idx, (title_, _) in enumerate(sections, 1)
     )
@@ -97,7 +97,7 @@ def page(brand, title, instructions, sections, digest, record):
 <title>{escape(brand)} · {title}</title><style>{CSS}</style></head>
 <body><main><header><b>BrandLatch</b><small>{escape(brand)} &nbsp; / &nbsp; Local review</small></header>
 <h1>{title}</h1><p>{instructions}</p><nav aria-label="Formats">{jump}</nav>
-{body}<footer><a href="{record}">View the record</a><small>Template <code>{digest[:16]}</code></small>
+{body}<footer><a href="{record}">View the record</a><small>{escape(id_label)} <code>{digest[:16]}</code></small>
 <a href="#">Back to top</a></footer></main></body></html>
 """.encode("utf-8")
 

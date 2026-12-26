@@ -6,6 +6,8 @@ Turn one idea into a finished poster with GPT Image artwork or your own photo, p
 
 ## Try it with an assistant
 
+> Use $brandlatch to change just the price on the first GPT poster. Keep the same digits and logo style. Verify that nothing else changed and show the original beside the result.
+
 > Use $brandlatch to make a complete Instagram poster for a fictional coastal print series. Generate a lighthouse at sunset with the latest GPT Image available. Write a short title, choose the colors, add the name Westhaven and export portrait and Story versions.
 
 > Use $brandlatch to create a full-bleed drink poster. Use GPT Image for a sparkling citrus soda against plum. Keep the glass clear and add editable, high-contrast words on the quiet side.
@@ -42,12 +44,13 @@ Open `BrandLatchTrial/headline/index.html`. Compare the pictures. The demo also 
 | A poster idea without a photo | [Generate the visual, add exact text and verify the poster](references/gpt-image.md) or try the [offline example](references/setup.md#try-a-complete-new-poster-locally) |
 | Text directly on a photograph or illustration | [Full-bleed layout](references/brand-guide.md#continuous-artwork), protected subject areas and a [runnable brief](assets/examples/full-bleed.json) |
 | Logo, colors, copy and artwork | [One-time brief](references/brand-guide.md#route-a--a-small-brief-for-a-new-social-series) and the [fictional Vale example](assets/examples/brief.json) |
-| An existing flat JPEG or PNG | [Offline area picker](assets/area-picker.html) and [poster instructions](references/brand-guide.md#route-b--existing-png-or-jpeg) |
+| A finished GPT poster, JPG or PNG | [Freeze the original, match the type and verify an isolated change](references/revisions.md) or [try the flat sample](references/setup.md#try-a-complete-new-poster-locally) |
+| A reusable solid cover for one whole rectangle | [Offline area picker](assets/area-picker.html) and [poster instructions](references/brand-guide.md#route-b--existing-png-or-jpeg) |
 | A precise design system | [Layout rules](references/brand-guide.md#route-c--exact-layout-rules) and [full template](assets/tidefold/brand.json) |
 | An approved lock and new copy | [Single posts, batches and revisions](references/setup.md) |
 
 Original generation uses your assistant's online image tool and its usage limits. Model selection depends on your host. The local scripts never send files or call a paid API. The new poster workflow verifies a draft by replaying it from the saved artwork. Approving a layout is a separate choice.
 
-A flat poster needs a chosen rectangular cover and the correct font. BrandLatch cannot infer hidden background detail. A verified locked edit means the requested pixels matched the engine and no pixels changed outside the selected areas. Check the final crop, text and appearance yourself. Share chosen PNGs alone. Keep private originals, licenses, comparisons and receipts off public repositories.
+BrandLatch preserves the first GPT poster and each verified flat revision as separate local masters. It tests the original words against fonts, can reuse original shapes, and isolates new lettering when a visual match is appropriate. It cannot identify every font, recover hidden pixels or read words automatically. Inspect the actual edit and mask. Share chosen PNGs alone. Keep originals, licensed assets, comparisons and receipts private.
 
 [Limits, privacy and trust](references/limits.md) · [Code license](LICENSE) · [Font attribution](NOTICE.md)

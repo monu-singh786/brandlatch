@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image, ImageColor, ImageDraw, ImageFont, ImageOps, features, __version__ as pillow
 from fontTools.ttLib import TTFont
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 # New design workflows do not change the original rasterizer or receipt format.
 # Change this separately if previously approved pixels or replay semantics change.
 RENDERER_VERSION = "1.0.0"
@@ -310,8 +310,7 @@ def load_font(raw, size):
         ) from exc
 
 
-def fit_text(raw, content, style, size, label):
-    """Use fixed baselines. Measure actual ink bounds, never clip or silently shrink."""
+def check_glyphs(raw, content, label):
     missing = {ord(c) for c in content if c != "\n"} - coverage(raw)
     if missing:
         first = min(missing)
@@ -330,6 +329,11 @@ def fit_text(raw, content, style, size, label):
             "SHAPING",
             f"{label} needs a Pillow installation with advanced text shaping.",
         )
+
+
+def fit_text(raw, content, style, size, label):
+    """Use fixed baselines. Measure actual ink bounds, never clip or silently shrink."""
+    check_glyphs(raw, content, label)
     w, h = size
     font = load_font(raw, style["size"])
     lines = []

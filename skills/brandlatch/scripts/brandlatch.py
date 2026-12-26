@@ -16,6 +16,7 @@ if sys.version_info < (3, 11):
 
 try:
     from latch_core import ASSETS, VERSION, Fault, Kit, engine, require
+    from latch_master import freeze
     from latch_poster import plan, poster
     from latch_run import check_lock, export, init_kit, lock, preview, stage
 except ImportError:
@@ -83,10 +84,44 @@ def change_args(p):
     p.add_argument("--expect-from", help="Require a trusted previous receipt ID when using --from.")
 
 
+def master_commands(sub):
+    freeze_cmd = sub.add_parser(
+        "freeze", help="Preserve the original flat poster and return its master ID."
+    )
+    freeze_cmd.add_argument("--source", type=Path, required=True, help="Original opaque PNG or JPEG.")
+    freeze_cmd.add_argument("--origin", choices=("gpt-image", "supplied"), required=True)
+    freeze_cmd.add_argument("--out", type=Path, required=True, help="New master folder.")
+    check = sub.add_parser("check-master", help="Recheck a frozen poster against a trusted ID.")
+    check.add_argument("--source", type=Path, help="Optionally compare the original file hash too.")
+    inspect = sub.add_parser("inspect-type", help="Measure visible ink components in one text region.")
+    for cmd in (check, inspect):
+        cmd.add_argument("--master", type=Path, required=True, help="Frozen poster folder.")
+        cmd.add_argument("--expect", required=True, help="Trusted master ID.")
+    inspect.add_argument("--box", type=int, nargs=4, required=True, metavar=("X", "Y", "WIDTH", "HEIGHT"))
+    inspect.add_argument("--ink", help="Six-digit hex lettering color.")
+    inspect.add_argument("--paper", help="Six-digit hex background color.")
+    edit = sub.add_parser("revise", help="Freeze or verify a poster, then edit one masked field.")
+    proof = sub.add_parser("verify-revision", help="Rebuild a masked edit and verify the actual files.")
+    for cmd in (edit, proof):
+        source = cmd.add_mutually_exclusive_group(required=True)
+        source.add_argument("--master", type=Path, help="Existing frozen poster. Requires --expect.")
+        source.add_argument("--source", type=Path, help="Intake the original as part of a first edit.")
+        cmd.add_argument("--origin", choices=("gpt-image", "supplied"), help="Required with --source only.")
+        cmd.add_argument("--expect", help="Trusted ID of the starting master.")
+        cmd.add_argument("--request", type=Path, required=True, help="One local revision request JSON.")
+        cmd.add_argument("--only", action="append", required=True, help="Exactly one authorized field.")
+    edit.add_argument(
+        "--out", type=Path, required=True, help="Fresh folder for the result and both masters."
+    )
+    proof.add_argument("--result", type=Path, required=True)
+    proof.add_argument("--receipt", required=True, help="Trusted revision receipt ID.")
+
+
 def parser():
     p = Parser(prog="brandlatch", description="Change the post. Keep the brand.", allow_abbrev=False)
     p.add_argument("--version", action="version", version=VERSION)
     sub = p.add_subparsers(dest="command", required=True, parser_class=Parser)
+    master_commands(sub)
     sub.add_parser("doctor", help="Check dependencies, bundled fonts and example layouts.")
     art = sub.add_parser("art-plan", help="Plan or check image framing without sending any data.")
     basis = art.add_mutually_exclusive_group()
@@ -216,6 +251,12 @@ def example(out):
 
 def execute(opts):
     action = opts.command
+    if action in ("freeze", "check-master"):
+        return freeze(opts)
+    if action in ("inspect-type", "revise", "verify-revision"):
+        from latch_revision import revision
+
+        return revision(opts)
     if action == "doctor":
         import tempfile
         import fontTools

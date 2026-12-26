@@ -31,6 +31,17 @@ Open `Tidefold/headline/index.html` to compare four formats. `Tidefold/carousel/
 
 ## Try a complete new poster locally
 
+To test the [automatic master and type match](revisions.md) on a flattened version of the sample above, run these commands from the directory containing `Tidefold`. Set `RECEIPT` to the first command's full `receipt` value before verifying.
+
+```sh
+python "$APP" revise --source Tidefold/lock/baseline/portrait.png --origin supplied --only headline --request "$SKILL/assets/examples/flat-edit.json" --out FlatUpdate
+python "$APP" verify-revision --source Tidefold/lock/baseline/portrait.png --origin supplied --only headline --request "$SKILL/assets/examples/flat-edit.json" --result FlatUpdate --receipt "$RECEIPT"
+```
+
+Open `FlatUpdate/index.html`. Compare its output with the editable example. The protected version uses only the flattened input and the words, with no font name or size in the request.
+
+### New artwork
+
 The bundled woodland illustration lets you try the whole assembly step without a generation service. The output folder must be new.
 
 ```sh
@@ -49,7 +60,7 @@ python "$APP" poster --brief "$SKILL/assets/examples/full-bleed.json" --origin s
 python "$APP" verify-poster --brief "$SKILL/assets/examples/full-bleed.json" --origin supplied --result Woodland
 ```
 
-Open `Woodland/index.html` and check the protected illustration, final type size and contrast estimate. Change wording in a fresh draft until it works at phone size. See [continuous artwork](brand-guide.md#continuous-artwork) for the available rules. When replaying a 1.1.0 poster with 1.2.0, supply the original saved receipt ID using `--expect`.
+Open `Woodland/index.html` and check the protected illustration, final type size and contrast estimate. Change wording in a fresh draft until it works at phone size. See [continuous artwork](brand-guide.md#continuous-artwork) for the available rules. For earlier 1.1.0 and 1.2.0 posters, supply the original saved receipt ID using `--expect`. Replaying an older poster never adds a new master to it.
 
 ## First brand review
 

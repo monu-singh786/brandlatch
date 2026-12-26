@@ -1,4 +1,4 @@
 interface:
   display_name: "BrandLatch"
-  short_description: "Generate poster art and keep brand details locked"
-  default_prompt: "Use $brandlatch to create a complete Instagram poster from my idea with GPT Image artwork, exact lettering and a reusable brand layout."
+  short_description: "Create posters, preserve type and verify precise edits"
+  default_prompt: "Use $brandlatch to create a poster with GPT Image, keep its original safe and show a verified before-and-after when I ask for a change."

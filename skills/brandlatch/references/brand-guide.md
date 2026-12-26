@@ -62,6 +62,8 @@ The [woodland brief](../assets/examples/full-bleed.json) is a runnable demonstra
 
 ## Route B · Existing PNG or JPEG
 
+For a finished poster, first [freeze the original and isolate the requested strokes or graphic](revisions.md). The steps below are only for converting a deliberately replaceable rectangle into a reusable solid-cover template.
+
 1. Work on an opaque, sRGB, 8-bit copy at its original dimensions. The original stays intact. For a design gradient, intricate texture or text overlapping a logo, obtain a clean background or a layered source first.
 2. Open [the offline area picker](../assets/area-picker.html) locally. Select the poster. Draw over the entire old text including outlines or shadows, or type its pixel coordinates. Pick the cover and text colors, check the baseline and save the area JSON. A fingerprint ties it to that exact original. Review the cover at full size. A browser color sample is an estimate until the rendered PNG is checked.
 3. Use that JSON and a licensed font. Omit `--font` only if the bundled display face is approved. The original stays visible until the field is explicitly edited. The picker does not extract fonts.
@@ -129,6 +131,6 @@ One field describes one piece of content across all layouts. Its name must occur
 - Fixed elements take a type and box. Use `rect` with a palette `fill`, `text` with a literal `text` and type settings, or `image` with an `image` file and fit settings.
 - Text settings require a named `font`, pixel `size`, palette `color` and first `baseline` in pixels from the box top. Optional `align` is left, center or right. Optional `fill` paints a solid background inside the box. For multiline copy set `lines` and `line_height`. `wrap` defaults to false, with explicit line breaks only. True allows breaks at single spaces. The renderer never adds ellipses, changes point size or hyphenates words.
 - Image `fit` defaults to `cover` with Lanczos resampling. `exact` requires the exact slot dimensions. Only fixed artwork accepts `contain`, which fits the entire asset inside the box. A `focus` pair of integers from 0 to 100 positions the crop or contained artwork. The center is `[50,50]`. Set `upscale` to true only when a lower-resolution cover image is intentionally allowed.
-- For exact non-negotiable type or visual effects, bake those fixed elements into the approved original. Custom masks, arbitrary vector effects and arbitrary layer editing are outside this version.
+- For fixed type or effects, bake those elements into the approved original. Reusable slots are rectangular. The separate [flat revision workflow](revisions.md) supports precise ink masks and bounded artwork cutouts.
 
 If a rule cannot be represented, identify it before approval. Do not promise to enforce an instruction that the template cannot express.
