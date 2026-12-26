@@ -23,24 +23,43 @@ README.md
 SKILL.md
 agents/openai.yaml
 assets/area-picker.html
-assets/examples/brief.json
-assets/examples/carousel.csv
-assets/examples/flat-edit.json
-assets/examples/full-bleed.json
-assets/examples/headline.json
-assets/examples/pines.png
-assets/examples/poster.json
-assets/examples/trail.json
-assets/examples/vale.png
+assets/layouts/editorial.json
+assets/product-sample/blueberry.jpg
+assets/product-sample/caramel.jpg
+assets/product-sample/cookies.jpg
+assets/product-sample/lemon.jpg
+assets/product-sample/pistachio.jpg
+assets/product-sample/products.json
+assets/product-sample/raspberry.jpg
+assets/product-sample/retail-style.json
+assets/product-sample/retail-products.json
+assets/product-sample/style.json
+assets/product-sample/wordmark.png
+assets/showroom/bakery.jpg
+assets/showroom/citrus.jpg
+assets/showroom/collection.jpg
+assets/showroom/index.html
+assets/showroom/series.jpg
+assets/showroom/retail.png
+tests/fixtures/examples/brief.json
+tests/fixtures/examples/carousel.csv
+tests/fixtures/examples/flat-edit.json
+tests/fixtures/examples/full-bleed.json
+tests/fixtures/examples/headline.json
+tests/fixtures/examples/pines.png
+tests/fixtures/examples/poster.json
+tests/fixtures/examples/trail.json
+tests/fixtures/examples/vale.png
 assets/fonts/DMSerifDisplay-OFL.txt
 assets/fonts/DMSerifDisplay-Regular.ttf
 assets/fonts/Lato-Bold.ttf
 assets/fonts/Lato-OFL.txt
-assets/tidefold/arrow.png
-assets/tidefold/brand.json
-assets/tidefold/coast.png
-assets/tidefold/emblem.png
+tests/fixtures/tidefold/arrow.png
+tests/fixtures/tidefold/brand.json
+tests/fixtures/tidefold/coast.png
+tests/fixtures/tidefold/emblem.png
 references/brand-guide.md
+references/campaigns.md
 references/gpt-image.md
 references/limits.md
 references/revisions.md
@@ -49,6 +68,8 @@ requirements.txt
 scripts/brandlatch.py
 scripts/latch_bleed.py
 scripts/latch_core.py
+scripts/latch_campaign.py
+scripts/latch_products.py
 scripts/latch_gallery.py
 scripts/latch_ink.py
 scripts/latch_master.py
@@ -59,6 +80,7 @@ scripts/latch_run.py
 scripts/latch_starter.py
 scripts/latch_type.py
 tests/test_brandlatch.py
+tests/test_campaign.py
 tests/test_bleed.py
 tests/test_posters.py
 tests/test_revisions.py
@@ -101,6 +123,19 @@ def sources():
         check(0 < len(data) < 4_000_000, f"Review the size of {path}")
         if item.name in FONT_HASHES:
             check(digest(data) == FONT_HASHES[item.name], "Review font binary or license provenance.")
+        elif item.suffix == ".jpg":
+            with Image.open(BytesIO(data)) as img:
+                img.load()
+                check(
+                    img.format == "JPEG"
+                    and img.mode == "RGB"
+                    and not img.getexif()
+                    and all(
+                        k == "APP0" and v.startswith(b"JFIF\0") and len(v) == 14 for k, v in img.applist
+                    )
+                    and set(img.info) <= {"jfif", "jfif_unit", "jfif_version", "jfif_density"},
+                    f"Review metadata in {path}",
+                )
         elif item.suffix == ".png":
             with Image.open(BytesIO(data)) as img:
                 img.verify()
@@ -142,7 +177,7 @@ def smoke(payload):
         with ZipFile(BytesIO(payload)) as archive:
             archive.extractall(temp)
         cli = temp / "brandlatch/scripts/brandlatch.py"
-        cmd = [sys.executable, "-B", str(cli), "demo", "--out", str(temp / "sample run")]
+        cmd = [sys.executable, "-B", str(cli), "fixture-check", "--out", str(temp / "sample run")]
         p = subprocess.run(cmd, cwd=temp, capture_output=True, timeout=180)
         check(p.returncode == 0, "Extracted demo could not complete.")
         report = json.loads(p.stdout)
@@ -165,7 +200,77 @@ def smoke(payload):
             check(output.get("ok"), "Extracted poster workflow returned an error.")
             return output
 
-        assets = temp / "brandlatch/assets/examples"
+        data = temp / "brandlatch/assets/product-sample"
+        chooser = invoke("demo", "--out", temp / "choose")
+        check(chooser["custom"] and (temp / "choose/index.html").is_file(), "Missing visual choices.")
+        proposal = ["--style", data / "style.json", "--products", data / "products.json"]
+        preview = invoke("style-preview", *proposal, "--out", temp / "preview")
+        lock = invoke(
+            "style-lock",
+            *proposal,
+            "--approve",
+            temp / "preview",
+            "--expect",
+            preview["preview"],
+            "--out",
+            temp / "approved",
+        )
+        batch = [
+            "--products",
+            data / "products.json",
+            "--lock",
+            temp / "approved",
+            "--expect",
+            lock["style"],
+        ]
+        preflight = invoke("campaign-check", *batch)
+        batch.extend(["--plan", preflight["plan"]])
+        saved = invoke("campaign", *batch, "--out", temp / "series")
+        replay = invoke(
+            "verify-campaign", *batch, "--receipt", saved["receipt"], "--result", temp / "series"
+        )
+        check(
+            replay["count"] == 6
+            and len(set(replay["masters"])) == 6
+            and not any(
+                replay[key] for key in ("over_product", "outside", "resized", "cropped", "repeated_photos")
+            ),
+            "The extracted product series failed verification.",
+        )
+        request = temp / "correction.json"
+        request.write_text(
+            json.dumps(
+                {
+                    "id": "caramel",
+                    "field": "flavor",
+                    "before": "Salted Caramel",
+                    "after": "Sea Salt Caramel",
+                }
+            ),
+            encoding="utf-8",
+        )
+        edit = [
+            *batch,
+            "--from",
+            temp / "series",
+            "--expect-from",
+            saved["receipt"],
+            "--only",
+            "flavor",
+            "--position",
+            1,
+            "--request",
+            request,
+        ]
+        change = invoke("correct-product", *edit, "--out", temp / "revision")
+        proof = invoke(
+            "verify-correction", *edit, "--result", temp / "revision", "--receipt", change["receipt"]
+        )
+        check(
+            proof["outside"] == 0 and proof["treatment"]["method"] == "approved-type",
+            "Recheck campaign correction.",
+        )
+        assets = temp / "brandlatch/tests/fixtures/examples"
         bounds = invoke("art-plan", "--style", "gallery", "--source", assets / "pines.png")
         check(len(bounds["frames"]) == 4 and bounds["common_visible_percent"], "Inspect the sample crops.")
         poster = temp / "poster check"
@@ -198,6 +303,49 @@ def smoke(payload):
         )
 
 
+def companion(source):
+    """Keep MCP entry points outside the installed skill. Bundle their exact local renderer."""
+    local = ROOT / "mcp"
+    expected = {"README.md", "server.py", "client-test.mjs", "test_protocol.py"}
+    check(local.is_dir() and not local.is_symlink(), "Verify the MCP package directory.")
+    check(
+        {f.name for f in local.iterdir() if f.name not in (".DS_Store", "__pycache__")} == expected,
+        "Review the MCP inventory.",
+    )
+    files = {"skills/" + k: v for k, v in source.items()}
+    for name in ["LICENSE", "SECURITY.md", *("mcp/" + item for item in sorted(expected))]:
+        f = ROOT / name
+        check(f.is_file() and not f.is_symlink() and 0 < f.stat().st_size < 200000, "Inspect " + name)
+        data = f.read_bytes()
+        check(not SENSITIVE.search(data.decode("utf-8")), "Review possible private data in " + name)
+        files[name] = data
+    files["README.md"] = (
+        b"# BrandLatch local MCP server\n\n"
+        b"Start with [local setup and limitations](mcp/README.md). Keep this folder intact. "
+        b"The included skill provides the renderer. A second skill installation is unnecessary. "
+        b"This is a local stdio server for a prepared project. It does not install a connector or publish an app.\n"
+    )
+    return {"brandlatch-local-mcp/" + k: v for k, v in files.items()}
+
+
+def smoke_companion(payload):
+    with tempfile.TemporaryDirectory(prefix="Local MCP archive ") as folder:
+        temp = Path(folder)
+        with ZipFile(BytesIO(payload)) as archive:
+            archive.extractall(temp)
+        base = temp / "brandlatch-local-mcp"
+        p = subprocess.run(
+            [sys.executable, "-B", "-m", "unittest", "discover", "-s", "mcp", "-v"],
+            cwd=base,
+            capture_output=True,
+            timeout=180,
+        )
+        check(
+            p.returncode == 0 and re.search(rb"Ran [1-9][0-9]* tests?", p.stderr),
+            "Extracted local MCP tests failed.",
+        )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
@@ -220,19 +368,30 @@ def main():
     check(f'version: "{version}"' in source["brandlatch/SKILL.md"].decode(), "Version mismatch.")
     payload = bundle(source)
     check(payload == bundle(source), "Two builds differ in this environment.")
+    addon = companion(source)
+    local_payload = bundle(addon)
+    check(local_payload == bundle(addon), "MCP builds differ in this environment.")
+    local_zip = "brandlatch-local-mcp-" + version + ".zip"
     if args.smoke_test:
         smoke(payload)
+        smoke_companion(local_payload)
     filename = "brandlatch-" + version + ".zip"
     inventory = {k: digest(v) for k, v in source.items()}
     dest.mkdir(mode=0o700)
     for name, data in [
         (filename, payload),
-        ("SHA256SUMS", f"{digest(payload)}  {filename}\n".encode()),
+        (local_zip, local_payload),
+        ("SHA256SUMS", f"{digest(payload)}  {filename}\n{digest(local_payload)}  {local_zip}\n".encode()),
+        (
+            "mcp-files.json",
+            (json.dumps({k: digest(v) for k, v in addon.items()}, indent=2) + "\n").encode(),
+        ),
         ("files.json", (json.dumps(inventory, indent=2) + "\n").encode()),
     ]:
         with (dest / name).open("xb") as f:
             f.write(data)
     check((dest / filename).read_bytes() == payload, "Release copy mismatch.")
+    check((dest / local_zip).read_bytes() == local_payload, "Local MCP copy mismatch.")
     print(
         json.dumps(
             {
@@ -241,6 +400,11 @@ def main():
                 "sha256": digest(payload),
                 "files": len(inventory),
                 "bytes": len(payload),
+                "companion": local_zip,
+                "companion_sha256": digest(local_payload),
+                "companion_files": len(addon),
+                "extracted_campaign": args.smoke_test,
+                "extracted_mcp": args.smoke_test,
                 "extracted_demo": args.smoke_test,
                 "extracted_poster": args.smoke_test,
                 "extracted_full_bleed": args.smoke_test,

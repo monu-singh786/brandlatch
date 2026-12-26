@@ -228,7 +228,7 @@ class Flat(CliCase):
 
     def test_bundled_flat_example_reproduces_the_layout_engine(self):
         master = self.work / "from sample"
-        self.invoke("demo", "--out", master)
+        self.invoke("fixture-check", "--out", master)
         self.spec = obj(SAMPLES / "flat-edit.json")
         start = ["--source", master / "lock/baseline/portrait.png", "--origin", "supplied"]
         done = self.edit(start=start)

@@ -148,7 +148,7 @@ class Posters(CliCase):
         )
         self.assertEqual(approved["template"], result["template"])
         inputs = ["--lock", lock, "--expect", result["template"]]
-        art = SKILL / "assets/tidefold/coast.png"
+        art = SKILL / "tests/fixtures/tidefold/coast.png"
         plan = self.invoke("art-plan", *inputs, "--source", art)
         self.assertEqual(set(plan["frames"]), {"square"})
         shutil.copyfile(art, self.work / "coast.png")

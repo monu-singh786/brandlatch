@@ -21,79 +21,52 @@ python "$APP" doctor
 
 On Windows, use the environment's `Scripts\python.exe` and quote every path. All actions below use the same Python entry point. The scripts never install dependencies themselves.
 
-## A first run with fictional artwork
+## First use
 
 ```sh
-python "$APP" demo --out Tidefold
+python "$APP" demo --out Choose
 ```
 
-Open `Tidefold/headline/index.html` to compare four formats. `Tidefold/carousel/index.html` shows a three-slide set. `Tidefold/next-post/index.html` shows a caption revision that preserves the new headline. The demo runs a real review, snapshot, render and replay entirely on sample data.
+Open `Choose/index.html`. Choose a visual reference or describe your own direction. Copy or save the resulting plain-language brief. No information is sent. You can also ask the assistant directly. For original art see [GPT Image](gpt-image.md). The client never has to write code.
 
-## Try a complete new poster locally
+For the complete six-product run, start with [one draft](campaigns.md#try-the-fictional-collection). The sample contains six distinct studio images, a fixed wordmark and two type styles. After inspecting the first product and saving a separate approval, check and render the full set. Try [one correction](campaigns.md#one-corrected-headline-name-or-price). A flattened poster without an approved campaign uses [protected revisions](revisions.md).
 
-To test the [automatic master and type match](revisions.md) on a flattened version of the sample above, run these commands from the directory containing `Tidefold`. Set `RECEIPT` to the first command's full `receipt` value before verifying.
+## Other editable templates
+
+Use the [brand guide](brand-guide.md) to prepare a brief with your photograph, permitted fields and exact copy. This example assumes a portrait template with editable headline and note. Start from your own approved assets. Use an unused folder for each output.
 
 ```sh
-python "$APP" revise --source Tidefold/lock/baseline/portrait.png --origin supplied --only headline --request "$SKILL/assets/examples/flat-edit.json" --out FlatUpdate
-python "$APP" verify-revision --source Tidefold/lock/baseline/portrait.png --origin supplied --only headline --request "$SKILL/assets/examples/flat-edit.json" --result FlatUpdate --receipt "$RECEIPT"
+python "$APP" init --brand-kit brief.json --out Draft
+python "$APP" preview --kit Draft --out Review
 ```
 
-Open `FlatUpdate/index.html`. Compare its output with the editable example. The protected version uses only the flattened input and the words, with no font name or size in the request.
-
-### New artwork
-
-The bundled woodland illustration lets you try the whole assembly step without a generation service. The output folder must be new.
+Inspect every size in `Review/index.html`. After approval, save a snapshot. Assign `TEMPLATE` to the returned template ID before checking.
 
 ```sh
-python "$APP" art-plan --style gallery --source "$SKILL/assets/examples/pines.png"
-python "$APP" poster --brief "$SKILL/assets/examples/poster.json" --origin supplied --out Poster
-python "$APP" verify-poster --brief "$SKILL/assets/examples/poster.json" --origin supplied --result Poster
+python "$APP" lock --kit Draft --approve Review --out Approved
+python "$APP" check --lock Approved --expect "$TEMPLATE"
 ```
 
-Open `Poster/index.html` and inspect all four finished PNGs. The template remains a draft. For original generated artwork use [the GPT Image workflow](gpt-image.md). Generation uses the assistant's online tool. The scripts and offline sample need no key or remote service. Check `--version` for the skill release. The renderer version from `doctor` stays the same while existing lock behavior is compatible.
-
-## Try type directly on the artwork
-
-```sh
-python "$APP" art-plan --style full-bleed --source "$SKILL/assets/examples/pines.png"
-python "$APP" poster --brief "$SKILL/assets/examples/full-bleed.json" --origin supplied --out Woodland
-python "$APP" verify-poster --brief "$SKILL/assets/examples/full-bleed.json" --origin supplied --result Woodland
-```
-
-Open `Woodland/index.html` and check the protected illustration, final type size and contrast estimate. Change wording in a fresh draft until it works at phone size. See [continuous artwork](brand-guide.md#continuous-artwork) for the available rules. For earlier 1.1.0 and 1.2.0 posters, supply the original saved receipt ID using `--expect`. Replaying an older poster never adds a new master to it.
-
-## First brand review
-
-See [the brand guide](brand-guide.md) before preparing a real brief. This example makes only the headline and note editable. Every output folder must be new.
-
-```sh
-python "$APP" init --brand-kit "$SKILL/assets/examples/brief.json" --out Vale
-python "$APP" preview --kit Vale --out Review
-```
-
-Open `Review/index.html`. Compare the original and outlined boxes for each size. After approval, run the next two commands and keep the template ID from the lock result in your project notes.
-
-```sh
-python "$APP" lock --kit Vale --approve Review --out Approved
-python "$APP" check --lock Approved
-```
+For full posters with a separate artwork source, use the [poster route](gpt-image.md). Supply the trusted receipt with `verify-poster --expect` when replaying an older 1.1–1.3 poster. Do not rewrite a previous lock or add a missing master to an old result.
 
 ## Make and verify a post
 
-This fictional example uses a short literal on the command line. Put real copy in a local JSON object such as `{"headline":"Into the mist."}` and use `--changes changes.json` to avoid shell history and quoting errors. Images in JSON and CSV resolve beside the request file. For `--set`, image paths resolve from the working folder.
+This fictional example uses a short literal on the command line. Put real copy in a local JSON object such as `{"headline":"Lemon Cream"}` and use `--changes changes.json` to avoid shell history and quoting errors. Images in JSON and CSV resolve beside the request file. For `--set`, image paths resolve from the working folder.
 
 ```sh
-python "$APP" render --lock Approved --layout portrait --only headline --set 'headline=Into the mist.' --out Post
-python "$APP" verify --lock Approved --layout portrait --only headline --set 'headline=Into the mist.' --result Post
+python "$APP" render --lock Approved --expect "$TEMPLATE" --layout portrait --only headline --set 'headline=Lemon Cream' --out Post
+python "$APP" verify --lock Approved --expect "$TEMPLATE" --layout portrait --only headline --set 'headline=Lemon Cream' --result Post
 ```
 
 `Post/images/` contains the finished PNG. `Post/index.html` shows the starting image, result and pixel map. `Post/receipt.json` holds the counts, approved file identities and a receipt ID. The independent replay reads the real PNG and recomputes what the user asked for. It also compares the report, maps and receipt. Use the same inputs and settings in both commands.
 
 ## Continue from a previous version
 
+Set `POST_ID` to the trusted `receipt` from the previous result.
+
 ```sh
-python "$APP" render --lock Approved --from Post --only note --set 'note=Bring a friend' --out Revision
-python "$APP" verify --lock Approved --from Post --only note --set 'note=Bring a friend' --result Revision
+python "$APP" render --lock Approved --expect "$TEMPLATE" --from Post --expect-from "$POST_ID" --only note --set 'note=Just out of the oven' --out Revision
+python "$APP" verify --lock Approved --expect "$TEMPLATE" --from Post --expect-from "$POST_ID" --only note --set 'note=Just out of the oven' --result Revision
 ```
 
 Supply `--expect` with the previously recorded full template ID, and `--expect-from` with the trusted receipt ID of the selected starting post when available. These are 64-character strings. Add both to render and verify. Do not copy the ID from an untrusted replacement to resolve an ID mismatch.
@@ -104,19 +77,19 @@ Each CSV row starts from the chosen original or prior post. Blank cells keep the
 
 ```csv
 id,headline,note
-cover,Into the mist.,Meet at dawn
-route,By the river.,Follow the water
-finish,Walk together.,Bring a friend
+cover,Lemon Cream,Freshly baked
+vanilla,Vanilla Bean,Soft and golden
+chocolate,Dark Chocolate,Just out of the oven
 ```
 
 Save as `slides.csv` beside the working files.
 
 ```sh
-python "$APP" render --lock Approved --layout portrait --only headline --only note --batch slides.csv --out Slides
-python "$APP" verify --lock Approved --layout portrait --only headline --only note --batch slides.csv --result Slides
+python "$APP" render --lock Approved --expect "$TEMPLATE" --layout portrait --only headline --only note --batch slides.csv --out Slides
+python "$APP" verify --lock Approved --expect "$TEMPLATE" --layout portrait --only headline --only note --batch slides.csv --result Slides
 ```
 
-`--only` is the exact union of requested fields, including all nonblank CSV fields. Repeat it for each authorized field. Repeat `--layout` for each desired format. Omit layout only when every available starting format is wanted. For a later edit to the second slide use `--from Slides --from-id route`. A single-card revision keeps its original order and ID, such as `02-route--portrait.png`, in a new result folder. A new batch takes its own order from its CSV.
+`--only` is the exact union of requested fields, including all nonblank CSV fields. Repeat it for each authorized field. Repeat `--layout` for each desired format. Omit layout only when every available starting format is wanted. For a later edit to the second slide use `--from Slides --from-id vanilla`. A single-card revision keeps its original order and ID, such as `02-vanilla--portrait.png`, in a new result folder. A new batch takes its own order from its CSV.
 
 ## When a job stops
 

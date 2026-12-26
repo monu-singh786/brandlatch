@@ -15,7 +15,7 @@ if sys.version_info < (3, 11):
     raise SystemExit(2)
 
 try:
-    from latch_core import ASSETS, VERSION, Fault, Kit, engine, require
+    from latch_core import ASSETS, VERSION, Fault, engine, require
     from latch_master import freeze
     from latch_poster import plan, poster
     from latch_run import check_lock, export, init_kit, lock, preview, stage
@@ -122,7 +122,12 @@ def parser():
     p.add_argument("--version", action="version", version=VERSION)
     sub = p.add_subparsers(dest="command", required=True, parser_class=Parser)
     master_commands(sub)
-    sub.add_parser("doctor", help="Check dependencies, bundled fonts and example layouts.")
+    from latch_campaign import commands
+
+    commands(sub)
+    sub.add_parser(
+        "doctor", help="Check dependencies, fonts and a commercial product composition in memory."
+    )
     art = sub.add_parser("art-plan", help="Plan or check image framing without sending any data.")
     basis = art.add_mutually_exclusive_group()
     basis.add_argument("--style", choices=("editorial", "gallery", "full-bleed"), help="New layout style.")
@@ -146,10 +151,12 @@ def parser():
     proof.add_argument("--result", type=Path, required=True, help="Existing poster folder.")
     proof.add_argument("--expect", help="Require this trusted poster receipt ID.")
     demo = sub.add_parser(
-        "demo", help="Run an isolated fictional example and verify every resulting image."
+        "demo", help="Choose a reference, give your own direction or start from a product."
     )
-    init = sub.add_parser("init", help="Copy an editable example or import an opaque JPEG or PNG.")
+    fixture = sub.add_parser("fixture-check", help="Developer regression tests for earlier templates.")
+    init = sub.add_parser("init", help="Start from a brand brief or an opaque JPEG or PNG.")
     source = init.add_mutually_exclusive_group()
+    source.add_argument("--test-fixture", action="store_true", help=argparse.SUPPRESS)
     source.add_argument(
         "--brand-kit", type=Path, help="Build a draft from one JSON brief and local assets."
     )
@@ -190,7 +197,7 @@ def parser():
     for step in [render, verify]:
         change_args(step)
     verify.add_argument("--result", type=Path, required=True, help="Existing result folder to verify.")
-    for step in [demo, init, preview_cmd, lock_cmd, render]:
+    for step in [demo, fixture, init, preview_cmd, lock_cmd, render]:
         step.add_argument("--out", type=Path, required=True, help="A new folder under an existing parent.")
     for part in sub.choices.values():
         part.allow_abbrev = False
@@ -205,17 +212,25 @@ def example(out):
 
     with stage(out) as work:
         draft, review, snapshot = work / "draft", work / "review", work / "lock"
-        run("init", "--out", draft)
+        run("init", "--test-fixture", "--out", draft)
         run("preview", "--kit", draft, "--out", review)
         meta = run("lock", "--kit", draft, "--approve", review, "--out", snapshot)
         totals, ids = {}, {}
         for name, change in [
-            ("headline", ["--only", "headline", "--changes", ASSETS / "examples/headline.json"]),
+            (
+                "headline",
+                [
+                    "--only",
+                    "headline",
+                    "--changes",
+                    ASSETS.parent / "tests/fixtures/examples/headline.json",
+                ],
+            ),
             (
                 "carousel",
                 [
                     "--batch",
-                    ASSETS / "examples/carousel.csv",
+                    ASSETS.parent / "tests/fixtures/examples/carousel.csv",
                     "--layout",
                     "portrait",
                     "--only",
@@ -251,6 +266,23 @@ def example(out):
 
 def execute(opts):
     action = opts.command
+    if action in (
+        "style-preview",
+        "style-lock",
+        "style-check",
+        "campaign-check",
+        "campaign",
+        "verify-campaign",
+        "correct-product",
+        "verify-correction",
+    ):
+        from latch_campaign import campaign
+
+        return campaign(opts)
+    if action == "demo":
+        from latch_campaign import demo
+
+        return demo(opts.out)
     if action in ("freeze", "check-master"):
         return freeze(opts)
     if action in ("inspect-type", "revise", "verify-revision"):
@@ -258,26 +290,36 @@ def execute(opts):
 
         return revision(opts)
     if action == "doctor":
-        import tempfile
         import fontTools
+        from latch_products import Style, compose, product_input, products
+        from latch_gallery import starters
 
-        with tempfile.TemporaryDirectory() as d:
-            dest = Path(d) / "demo"
-            init_kit(dest, parser().parse_args(["init", "--out", str(dest)]))
-            kit = Kit(dest)
-            for name in kit.layouts:
-                kit.render(name)
-            return {
-                "renderer": engine(),
-                "fonttools": fontTools.__version__,
-                "layouts": sorted(kit.layouts),
-                "network": "unused",
-            }
+        sample = ASSETS / "product-sample"
+        style = Style(sample / "style.json")
+        row = products(sample / "products.json", style)[0]
+        raw, _ = product_input(sample, row)
+        card, info = compose(style, row, raw)
+        require(
+            card.size == style.size and info["over_product"] == info["outside"] == 0,
+            "RUNTIME",
+            "Check the sample product and the prepared interpreter.",
+        )
+        return {
+            "renderer": engine(),
+            "fonttools": fontTools.__version__,
+            "layouts": sorted(starters("editorial")),
+            "network": "unused",
+        }
     if action == "art-plan":
         return plan(opts)
     if action in ("poster", "verify-poster"):
         return poster(opts, action == "verify-poster")
     if action == "init":
+        require(
+            opts.test_fixture or opts.brand_kit or opts.flat,
+            "BRIEF",
+            "Use demo to choose your own style, then supply a brief or original photo.",
+        )
         return init_kit(opts.out, opts)
     if action == "preview":
         return preview(opts.kit, opts.out)
@@ -294,6 +336,7 @@ def execute(opts):
         return export(opts.lock, opts.out, opts)
     if action == "verify":
         return export(opts.lock, opts.result, opts, verify=True)
+    require(action == "fixture-check", "COMMAND", "Choose a recognized command.")
     return example(opts.out)
 
 

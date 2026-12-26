@@ -177,7 +177,7 @@ def init_kit(out, opts):
             starter(opts.brand_kit, sink)
         elif not flat:
             for name in ("brand.json", "coast.png", "emblem.png", "arrow.png"):
-                sink.emit(name, read(ASSETS / "tidefold" / name))
+                sink.emit(name, read(ASSETS.parent / "tests/fixtures/tidefold" / name))
             for name in (
                 "Lato-Bold.ttf",
                 "DMSerifDisplay-Regular.ttf",

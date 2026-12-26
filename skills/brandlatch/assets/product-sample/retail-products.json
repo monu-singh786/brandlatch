@@ -1,0 +1,90 @@
+{
+  "schema": "brandlatch-products-1",
+  "products": [
+    {
+      "id": "lemon",
+      "photo": "lemon.jpg",
+      "origin": "gpt-image",
+      "protect": [
+        [
+          0,
+          145,
+          561,
+          442
+        ]
+      ],
+      "values": {
+        "name": "Lemon",
+        "price": "$6"
+      }
+    },
+    {
+      "id": "raspberry",
+      "photo": "raspberry.jpg",
+      "origin": "gpt-image",
+      "protect": [
+        [
+          0,
+          145,
+          561,
+          442
+        ]
+      ],
+      "values": {
+        "name": "Raspberry",
+        "price": "$8"
+      }
+    },
+    {
+      "id": "blueberry",
+      "photo": "blueberry.jpg",
+      "origin": "gpt-image",
+      "protect": [
+        [
+          0,
+          145,
+          561,
+          442
+        ]
+      ],
+      "values": {
+        "name": "Blueberry",
+        "price": "$6"
+      }
+    },
+    {
+      "id": "pistachio",
+      "photo": "pistachio.jpg",
+      "origin": "gpt-image",
+      "protect": [
+        [
+          0,
+          145,
+          561,
+          442
+        ]
+      ],
+      "values": {
+        "name": "Pistachio",
+        "price": "$9"
+      }
+    },
+    {
+      "id": "caramel",
+      "photo": "caramel.jpg",
+      "origin": "gpt-image",
+      "protect": [
+        [
+          0,
+          145,
+          561,
+          442
+        ]
+      ],
+      "values": {
+        "name": "Caramel",
+        "price": "$7"
+      }
+    }
+  ]
+}

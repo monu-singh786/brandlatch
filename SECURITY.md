@@ -2,7 +2,9 @@
 
 Render trusted, local image and font files in a dedicated work folder using a maintained Python environment. Treat all third-party media, fonts and CSV data as untrusted inputs. Keep original requests, snapshots, proofs and receipts private. A comparison includes the earlier image and can expose content removed from the final version.
 
-Optional artwork generation uses the assistant's online GPT Image tool. Share only the necessary creative idea and explicitly approved references. Do not send private logos, customer data, keys or entire designs by default. Keep the prompt, original image and receipts in a private project folder. Inspect generated imagery before use. The declared origin of an asset is not proof of authorship.
+New artwork generation uses the assistant's online GPT Image tool. Share only the necessary creative idea and explicitly approved references. Do not send private logos, customer data, keys or entire designs by default. Keep the prompt, original image and receipts in a private project folder. Inspect generated imagery before use. The declared origin of an asset is not proof of authorship.
+
+The local MCP companion runs on stdio for a single trusted project. Use a dedicated, non-shared folder in a patched environment, start read-only and enable the creation of output folders only when requested. It does not expose arbitrary commands or paths. A client can see IDs, relative review locations and summary counts. Tool annotations do not enforce host permissions. Avoid concurrent writers, synced locations and untrusted writable folders. Never expose this process through a network bridge.
 
 The renderer has no telemetry, cloud connector or publish action. Local file links, unexpected fields and missing assets stop the job. File IDs support comparison with a separately saved reference. They cannot establish a person's authority to change a brand. Keep IDs separate from the files being checked. Read the [limits and trust model](skills/brandlatch/references/limits.md).
 

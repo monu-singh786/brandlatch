@@ -1,4 +1,4 @@
-"""Build the original, entirely fictional Tidefold demo. No photos or network."""
+"""Build test-only geometry for legacy regressions. Never use this for client art."""
 
 import json
 import math
@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-ROOT = Path(__file__).resolve().parents[1] / "skills" / "brandlatch" / "assets"
+ROOT = Path(__file__).resolve().parents[1] / "skills" / "brandlatch" / "tests/fixtures"
 KIT = ROOT / "tidefold"
 EXAMPLES = ROOT / "examples"
 INK, PAPER, RUST = "#0D3734", "#FAF5E9", "#AF411F"

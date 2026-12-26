@@ -1,13 +1,15 @@
 # From one idea to a finished poster
 
-A creator can ask once. For example, “Use $brandlatch to make a coastal print poster called The last light. Generate the photograph with GPT Image, set the title in cream on deep green and show portrait and Story sizes.” Handle everything through the same skill.
+“Use $brandlatch to make a citrus soda campaign. Preserve my product photography. Generate separate background artwork with GPT Image and show me one label-safe draft first.” For [multiple products](campaigns.md) carry the approved logo and type system across the rest.
+
+Every new visual comes from the latest available built-in GPT Image, including new badges, lettering, decorative elements and any art needed for scripted work. Use a separate generated layer when adding an element to an original. Never redraw a client's product, reconstruct a real label, use code to illustrate a poster or reuse a demonstration asset as their brand. Treat originals as read-only. Use local composition for approved text and precise placement.
 
 ## Choose the right source
 
 | Request | Action |
 | --- | --- |
 | Make an original poster from an idea | Plan the artwork. Use the built-in GPT Image tool for the visual, then compose exact copy and branding locally. |
-| Use this photo or product exactly | Preserve the supplied pixels wherever the design requires it. A cover frame can crop them. Use an exact-size slot or a separate fixed image for a product that must remain unchanged. |
+| Use this photo or product exactly | Preserve the supplied pixels wherever the design requires it. A cover frame requires crop approval. Use an exact-size slot or a separate fixed image for a product that must remain unchanged. |
 | Change only the photo on a locked design | Check the lock, field and starting post first. Generate only if a new visual is needed. Use the locked render and verify route. |
 | Change the headline, price or date | Use the editable field or a [protected flat revision](revisions.md). When a new letter shape is necessary, isolate the approved lettering from a GPT proposal. |
 | Use no cloud services | Work from supplied local assets. If none is available, identify the one missing asset and do not fabricate a successful render. |
@@ -40,7 +42,7 @@ python "$APP" art-plan --lock Approved --expect "$TEMPLATE" --field scene
 
 `common_visible_percent` gives inward-rounded left, top, right and bottom edges, measured from the top left of the artwork. Keep the entire subject well inside. If this area is null or too small for the shot, ask for a wider composition or use separate assets and approved format selections. Exact-size frames require matching pixel dimensions. Never silently enlarge an image or weaken a lock. The proposed canvas is guidance. The host determines the actual output dimensions.
 
-A sample brief for the image tool might read “A square editorial coastal photograph. A small white lighthouse with an amber roof centered on a rocky headland, early dusk, teal waves and a warm cloudy sky. Leave generous room around the structure. Keep it inside the middle third of the frame. No text, logo, watermark, decorative frame or poster mock-up.” Match the actual subject, colors, exclusions and crop to the request. For a supplied logo, place the approved file afterward. Generate a new logo concept only when explicitly asked, and obtain approval before treating it as official.
+A sample brief might read “Portrait commercial still life of an unbranded cold blood orange soda in a ribbed glass. Moisture beads on the glass, translucent red fruit, clean directional light and one deep plum studio backdrop. Product on the right. Keep the left side quiet for the headline. No lettering or logos.” Match the actual subject, colors, exclusions and crop to the request. For a supplied logo, place the approved file afterward. Generate a new logo concept only when explicitly asked, and obtain approval before treating it as official.
 
 Inspect the art for unwanted letters, watermarks, artifacts, duplicated objects and clipped subjects. Save the original under a fresh relative filename. Check the actual image against the same frames.
 
@@ -50,7 +52,7 @@ python "$APP" art-plan --style gallery --layout portrait --layout story --source
 
 ## Assemble, verify and deliver
 
-Use a short [brief](brand-guide.md) beside the art. Set `scene` to the filename, match the style and layouts used for planning, and choose brand settings. See the [sample poster JSON](../assets/examples/poster.json). Do not put the generation prompt into the brief. `--origin` records the operator's declaration. It cannot prove which service created an image.
+Use a short [brief](brand-guide.md) beside the art. Set `scene` to the filename, match the style and layouts used for planning, and choose brand settings. See the [beverage brief](brand-guide.md#continuous-artwork). Do not put the generation prompt into the brief. `--origin` records the operator's declaration. It cannot prove which service created an image.
 
 ```sh
 python "$APP" poster --brief brief.json --origin gpt-image --out Poster

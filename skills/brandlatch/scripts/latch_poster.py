@@ -174,7 +174,7 @@ def build(brief, origin, root, version=VERSION):
     }
     if composition:
         record["composition"] = composition
-    if version == VERSION and origin == "gpt-image":
+    if version in ("1.3.0", VERSION) and origin == "gpt-image":
         # Preserve the actual output of each new composition. A frozen picture
         # grants no editing rights and leaves the layout at draft status.
         record["masters"] = {}
@@ -195,7 +195,7 @@ def poster(opts, verify=False):
         actual = complete(opts.result, "poster")
         version = VERSION
         saved = parse_json(read(local(actual, "poster.json"), MAX_JSON, "poster receipt"))
-        if isinstance(saved, dict) and saved.get("package") in ("1.1.0", "1.2.0"):
+        if isinstance(saved, dict) and saved.get("package") in ("1.1.0", "1.2.0", "1.3.0"):
             require(
                 opts.expect and opts.expect == saved.get("receipt_id"),
                 "WRONG_POSTER",

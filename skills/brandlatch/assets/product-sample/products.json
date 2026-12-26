@@ -1,0 +1,101 @@
+{
+  "schema": "brandlatch-products-1",
+  "products": [
+    {
+      "id": "caramel",
+      "photo": "caramel.jpg",
+      "origin": "gpt-image",
+      "protect": [
+        [
+          0,
+          164,
+          561,
+          406
+        ]
+      ],
+      "values": {
+        "flavor": "Salted Caramel"
+      }
+    },
+    {
+      "id": "pistachio",
+      "photo": "pistachio.jpg",
+      "origin": "gpt-image",
+      "protect": [
+        [
+          0,
+          164,
+          561,
+          406
+        ]
+      ],
+      "values": {
+        "flavor": "Pistachio Crunch"
+      }
+    },
+    {
+      "id": "raspberry",
+      "photo": "raspberry.jpg",
+      "origin": "gpt-image",
+      "protect": [
+        [
+          0,
+          164,
+          561,
+          406
+        ]
+      ],
+      "values": {
+        "flavor": "Raspberry Ripple"
+      }
+    },
+    {
+      "id": "lemon",
+      "photo": "lemon.jpg",
+      "origin": "gpt-image",
+      "protect": [
+        [
+          0,
+          164,
+          561,
+          406
+        ]
+      ],
+      "values": {
+        "flavor": "Lemon Meringue"
+      }
+    },
+    {
+      "id": "cookies",
+      "photo": "cookies.jpg",
+      "origin": "gpt-image",
+      "protect": [
+        [
+          0,
+          164,
+          561,
+          406
+        ]
+      ],
+      "values": {
+        "flavor": "Cookies & Cream"
+      }
+    },
+    {
+      "id": "blueberry",
+      "photo": "blueberry.jpg",
+      "origin": "gpt-image",
+      "protect": [
+        [
+          0,
+          164,
+          561,
+          406
+        ]
+      ],
+      "values": {
+        "flavor": "Blueberry Crumble"
+      }
+    }
+  ]
+}

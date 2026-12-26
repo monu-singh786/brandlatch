@@ -8,6 +8,8 @@ Start with a real workflow and a small fictional example. Describe what the user
 4. Explain compatibility for existing locks and receipts. A change to rendering, interpretation or the approval record requires a version and migration decision. Never silently rewrite an old snapshot.
 5. Keep dependencies minimal and runtime offline. Changes to the distribution file list require review of the packaging allowlist and third-party licenses.
 
+For the skill run `python -B -m unittest discover -s skills/brandlatch/tests -v`. For the companion run `python -B -m unittest discover -s mcp -v` and check the [official client exercise](mcp/README.md#developer-checks). Keep user approvals and GPT Image generation outside the server. Never substitute a developer fixture for a campaign visual.
+
 ## Before a release
 
-Update the version in the renderer, skill metadata and release notes together. Check the CI matrix on the intended revision, run a clean installation and repeat the one-headline demonstration. Review the file inventory and history for private content, secrets, rights and current contact information. Build a new archive and attach its SHA-256 checksum only after release approval. Keep personal setups, credentials, working campaigns, local proofs and virtual environments outside the source tree.
+Update the version in the renderer, skill metadata and release notes together. Check the CI matrix on the intended revision, run a clean installation and repeat the six-product example and a one-field correction. Review the file inventory and history for private content, secrets, rights and current contact information. Build a new archive and attach its SHA-256 checksum only after release approval. Keep personal setups, credentials, working campaigns, local proofs and virtual environments outside the source tree.

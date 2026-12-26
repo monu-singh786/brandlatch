@@ -1,54 +1,52 @@
 # Set the brand once
 
-The ordinary workflow starts from one approved brief. The skill can prepare the JSON from a short conversation. Ask for the intended appearance and allowed edits, then let the user review the actual images. Keep draft files, approved snapshots, change requests and exports separate.
+Use [product campaigns](campaigns.md) when each product needs its own photo. The layouts below suit a single flat poster, a series with a framed image or a custom editable template. Turn a short conversation into local files. Keep drafts, approved snapshots, change requests and exports separate.
 
 ## Route A · A small brief for a new social series
 
-Choose one of three design families. All support four formats. A compact brief lives beside its local artwork, optional logo and optional licensed fonts. The [complete fictional example](../assets/examples/brief.json) is ready for `init --brand-kit`.
+Choose one of three design families. All support four formats. A compact brief lives beside its local artwork, optional logo and optional licensed fonts. Use the following structure for `init --brand-kit brief.json --out Draft`. Supply your own files and copy.
 
 ```json
 {
-  "brand": "Vale",
-  "logo": "vale.png",
-  "logo_mode": "mark",
-  "scene": "pines.png",
-  "headline": "Into the hills.",
-  "note": "A trail for two",
-  "series": "THE   SUNDAY   CLUB",
-  "category": "WALK   01",
-  "palette": {"paper": "#FAEDDA", "ink": "#442139", "accent": "#813726"},
+  "brand": "Pip & Peel",
+  "logo_mode": "type",
+  "scene": "soda.jpg",
+  "headline": "Blood Orange",
+  "note": "Bright and bubbly.",
+  "palette": {"paper": "#FFF6DB", "ink": "#310425", "accent": "#732133"},
   "editable": ["headline", "note"],
   "layouts": ["portrait", "square", "story", "landscape"]
 }
 ```
 
-- The default `"style": "editorial"` leads with the headline. `"style": "gallery"` gives the image a larger uninterrupted frame. See the [image-led example](../assets/examples/poster.json) and [GPT Image workflow](gpt-image.md).
+- The default `"style": "editorial"` leads with the headline. `"style": "gallery"` gives the image a larger uninterrupted frame. See [GPT Image workflow](gpt-image.md).
 - `mark` places an emblem and sets the brand name separately. `wordmark` places a complete logo in a wider, left-aligned area. Both preserve the logo aspect ratio. Prefer a high-resolution transparent PNG for a mark.
 - Without a logo file, omit `logo` and use `"logo_mode": "type"` to set a brand name or `"logo_mode": "none"` for an unbranded poster. The `brand` value is still required for the private review page.
 - The paper, ink and accent colors control the built-in layouts. Optional `series` and `category` labels, a logo and the printed brand name are fixed. Omit `note` entirely for a headline-only design. List at least one changeable field from `headline`, `scene` and the supplied `note` in `editable`. A present field left out of `editable` stays visible and frozen.
 - The default fonts are DM Serif Display Regular and Lato Bold. For a supplied pair, add `"fonts": {"display":"Headline.ttf","sans":"Body.otf"}`. Use licensed static files. Preview the actual lettering and adjust the editable draft before approval.
 - Optional layouts are portrait 1080 × 1350, square 1080 × 1080, story 1080 × 1920, landscape 1200 × 628. These are starting canvas sizes. Check the destination's current safe area and crop before posting.
-- The image slot crops to cover each frame. Choose one image large enough for every requested slot, or give distinct designs separate kits. The starting image in this example is a 1400 × 1400 illustration.
+- The image slot crops to cover each frame. Choose one image large enough for every requested slot, or give distinct designs separate kits. Review all proposed crops with the user.
 - If your logo or copy does not fit, change the draft's geometry before approval or present an alternative layout. A preview is required before it becomes an approved template.
 
 ## Continuous artwork
 
 Use `"style": "full-bleed"` to place editable lettering directly on a single photograph or illustration. The supplied scene covers the entire canvas. Generate a new visual with [GPT Image](gpt-image.md) when the creative brief calls for original artwork. Keep the focal subject on one side and generous clear space on the other. Inspect the source visually. This design works well with an object study, a product photograph or an original illustration.
 
-The [woodland brief](../assets/examples/full-bleed.json) is a runnable demonstration. It reserves the entire area below the sky so the title stays clear of the illustrated landscape. For a new campaign keep the composition, copy and brand identity original.
+This fictional example leaves the right side of a beverage photograph clear for the bottle. Use a separate quiet background behind type. Measure the actual product in the chosen image.
 
 ```json
 {
-  "brand": "Vale",
+  "brand": "Pip & Peel",
   "style": "full-bleed",
-  "logo_mode": "none",
-  "scene": "pines.png",
+  "logo_mode": "type",
   "placement": "auto",
-  "keep_clear": {"portrait": [[0,300,1080,1050]]},
-  "headline": "Step",
-  "emphasis": "outside.",
-  "palette": {"paper":"#F3E3CD","ink":"#081F20","accent":"#62221B"},
-  "editable": ["headline","emphasis"],
+  "keep_clear": {"portrait": [[550,175,530,1060]]},
+  "scene": "citrus.png",
+  "headline": "Bright.\nBitter.",
+  "emphasis": "Bubbly.",
+  "note": "Blood orange soda",
+  "palette": {"paper": "#310425", "ink": "#FFF6DB", "accent": "#FF875D"},
+  "editable": ["headline", "emphasis", "note"],
   "layouts": ["portrait"]
 }
 ```
@@ -74,7 +72,7 @@ python "$APP" init --flat poster.jpg --area brandlatch-area.json --font Display.
 python "$APP" preview --kit Poster --out PosterReview
 ```
 
-If the box is known exactly, replace the picker step with the following example. The coordinates below match the bundled Tidefold portrait at full size.
+If the box is known exactly, replace the picker step with the following example. The numbers are illustrative. Measure the actual approved area first.
 
 ```sh
 python "$APP" init --flat portrait.png --box 63 183 954 148 --fill '#FAF5E9' --ink '#0D3734' --size 122 --baseline 108 --field headline --out Poster
@@ -84,7 +82,7 @@ For a replaceable photo on a flat source, use an image field with a null default
 
 ## Route C · Exact layout rules
 
-Create a draft with `init --out Draft`. Edit only its `brand.json` and explicitly chosen local assets. Alternatively, create a new folder with your own JSON and original artwork. Paths are relative to this folder. The [complete example](../assets/tidefold/brand.json) is a design reference. The init command also copies its fonts.
+Start from `init --brand-kit brief.json --out Draft` or a new folder with your own `brand.json` and approved assets. Paths refer to that folder. A custom layout can use different geometry, type and rules. Preserve approvals and edit a new draft if the design needs to change.
 
 ```json
 {
@@ -128,9 +126,9 @@ One field describes one piece of content across all layouts. Its name must occur
 
 - All boxes use `[left, top, width, height]` in whole pixels from the upright image's top left. A box includes its left and top edges and ends just before its right and bottom coordinates. Editable areas cannot overlap one another, protected boxes or any fixed element.
 - A background is a named palette color or an object like `{"image":"canvas.png"}` at the exact canvas size. For content behind editable areas use a clean background image. Fixed artwork can overlap other fixed artwork and is drawn in list order.
-- Fixed elements take a type and box. Use `rect` with a palette `fill`, `text` with a literal `text` and type settings, or `image` with an `image` file and fit settings.
+- Fixed elements take a type and box. For existing template geometry use `rect` with a palette `fill`, `text` with a literal `text` and type settings, or `image` with an `image` file and fit settings.
 - Text settings require a named `font`, pixel `size`, palette `color` and first `baseline` in pixels from the box top. Optional `align` is left, center or right. Optional `fill` paints a solid background inside the box. For multiline copy set `lines` and `line_height`. `wrap` defaults to false, with explicit line breaks only. True allows breaks at single spaces. The renderer never adds ellipses, changes point size or hyphenates words.
 - Image `fit` defaults to `cover` with Lanczos resampling. `exact` requires the exact slot dimensions. Only fixed artwork accepts `contain`, which fits the entire asset inside the box. A `focus` pair of integers from 0 to 100 positions the crop or contained artwork. The center is `[50,50]`. Set `upscale` to true only when a lower-resolution cover image is intentionally allowed.
-- For fixed type or effects, bake those elements into the approved original. Reusable slots are rectangular. The separate [flat revision workflow](revisions.md) supports precise ink masks and bounded artwork cutouts.
+- For creative elements or effects, use approved originals or generate the assets with GPT Image. Keep editable type separate. Reusable slots are rectangular. The separate [flat revision workflow](revisions.md) supports precise ink masks and bounded artwork cutouts.
 
 If a rule cannot be represented, identify it before approval. Do not promise to enforce an instruction that the template cannot express.

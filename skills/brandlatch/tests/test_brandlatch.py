@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont, PngImagePlugin
 
 SKILL = Path(__file__).resolve().parents[1]
 APP = SKILL / "scripts" / "brandlatch.py"
-SAMPLES = SKILL / "assets" / "examples"
+SAMPLES = SKILL / "tests/fixtures/examples"
 FACE = SKILL / "assets" / "fonts" / "DMSerifDisplay-Regular.ttf"
 
 
@@ -198,7 +198,7 @@ class Workflow(CliCase):
 
     def test_doctor_and_real_demo(self):
         self.assertEqual(self.invoke("doctor")["layouts"], ["landscape", "portrait", "square", "story"])
-        report = self.invoke("demo", "--out", self.out)
+        report = self.invoke("fixture-check", "--out", self.out)
         self.assertEqual(report["verified"], {"headline": 4, "carousel": 3, "next-post": 4})
         self.assertEqual(report["outside"], 0)
         spec = obj(self.out / "draft" / "brand.json")

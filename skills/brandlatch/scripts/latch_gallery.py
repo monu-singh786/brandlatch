@@ -63,7 +63,7 @@ def starters(style):
     require(style in ("editorial", "gallery"), "BRIEF", "Choose editorial or gallery as the poster style.")
     if style == "gallery":
         return gallery()
-    return parse_json(read(ASSETS / "tidefold" / "brand.json", MAX_JSON))["layouts"]
+    return parse_json(read(ASSETS / "layouts" / "editorial.json", MAX_JSON))["layouts"]
 
 
 def identity(brief, name, items):

@@ -1,4 +1,4 @@
 interface:
   display_name: "BrandLatch"
-  short_description: "Create posters, preserve type and verify precise edits"
-  default_prompt: "Use $brandlatch to create a poster with GPT Image, keep its original safe and show a verified before-and-after when I ask for a change."
+  short_description: "One approved look for every product in your campaign"
+  default_prompt: "Use $brandlatch to show me product examples or follow my own brand direction. Keep my product photos intact, use GPT Image for new artwork, and show one poster before applying the style to the full set."

@@ -17,7 +17,7 @@ For directly generated artwork, do this immediately after generation and before 
 
 Inspect the full image. Identify the smallest safe box that contains both the old and the proposed content. Include a small clear margin. Use integer pixels measured from the top left of the upright image. A box is `[left, top, width, height]`. Set `protect` to any additional boxes that must stay untouched. Avoid same-color neighbors. If unclear which phrase or object was meant, clarify before changing it. Never ask the user for JSON or pixel measurements.
 
-For a change from “The quiet coast.” to “Follow the tide.” the runnable [sample request](../assets/examples/flat-edit.json) targets the portrait in the `demo` output. Files referenced in requests are regular files relative to the request folder. No external addresses, parent traversal or links.
+For a [campaign](campaigns.md) use the original style and saved series first. For flat artwork measure the exact approved area and use the original wording as printed. Files referenced in requests are regular files relative to the request folder. No external addresses, parent traversal or links.
 
 ```json
 {

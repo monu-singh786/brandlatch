@@ -68,7 +68,7 @@ def starter(path, sink):
         "Supply a logo for mark or wordmark. Omit it for type or none.",
     )
     palette = keys(brief["palette"], ("ink", "paper", "accent"), where="palette")
-    spec = parse_json(read(ASSETS / "tidefold" / "brand.json", MAX_JSON))
+    spec = parse_json(read(ASSETS / "layouts" / "editorial.json", MAX_JSON))
     style = brief.get("style", "editorial")
     full = style == "full-bleed"
     require(

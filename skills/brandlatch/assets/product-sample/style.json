@@ -1,0 +1,53 @@
+{
+  "schema": "brandlatch-style-1",
+  "brand": "Melt Parade",
+  "direction": "A high-contrast ice cream campaign. Electric ultramarine studio with a single centered ice cream sandwich suspended over a cast shadow. Warm yellow script above, ivory flavor name and an uppercase line below. Preserve all food and product detail. Only the product and flavor name change.",
+  "size": [
+    561,
+    701
+  ],
+  "fit": "exact",
+  "contrast_tenths": 42,
+  "art": [
+    {
+      "file": "wordmark.png",
+      "origin": "gpt-image",
+      "box": [
+        72,
+        22,
+        417,
+        139
+      ]
+    }
+  ],
+  "type": {
+    "flavor": {
+      "font": "bundled-display",
+      "box": [
+        18,
+        577,
+        525,
+        62
+      ],
+      "align": "center",
+      "baseline": 47,
+      "size": 46,
+      "color": "#FFF7DC",
+      "max_chars": 27
+    },
+    "label": {
+      "font": "bundled-bold",
+      "box": [
+        36,
+        643,
+        489,
+        29
+      ],
+      "align": "center",
+      "baseline": 21,
+      "size": 17,
+      "color": "#FFE18A",
+      "text": "I C E   C R E A M   S A N D W I C H"
+    }
+  }
+}

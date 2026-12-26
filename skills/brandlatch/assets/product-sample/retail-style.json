@@ -1,0 +1,66 @@
+{
+  "schema": "brandlatch-style-1",
+  "brand": "Melt Parade",
+  "direction": "Portrait retail feed. Approved example mark at upper left and a small FLAVOR SERIES label at upper right. Bold cream flavor names at lower left and right-aligned prices on the same baseline. Preserve the native blue photograph and all product details. Only the photo, name and price may vary.",
+  "size": [
+    561,
+    701
+  ],
+  "fit": "exact",
+  "contrast_tenths": 45,
+  "art": [
+    {
+      "file": "wordmark.png",
+      "origin": "gpt-image",
+      "box": [
+        34,
+        36,
+        294,
+        98
+      ],
+      "align": "left"
+    }
+  ],
+  "type": {
+    "label": {
+      "box": [
+        351,
+        65,
+        176,
+        40
+      ],
+      "align": "right",
+      "size": 19,
+      "baseline": 27,
+      "font": "bundled-bold",
+      "color": "#FFF1CB",
+      "text": "FLAVOR SERIES"
+    },
+    "name": {
+      "box": [
+        30,
+        589,
+        377,
+        87
+      ],
+      "align": "left",
+      "size": 68,
+      "baseline": 64,
+      "font": "bundled-bold",
+      "color": "#FFF1CB"
+    },
+    "price": {
+      "box": [
+        415,
+        589,
+        114,
+        87
+      ],
+      "align": "right",
+      "size": 64,
+      "baseline": 64,
+      "font": "bundled-bold",
+      "color": "#FFF1CB"
+    }
+  }
+}

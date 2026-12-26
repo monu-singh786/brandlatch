@@ -233,6 +233,7 @@ def comparison(before, after):
 def report_page(record):
     info = record["treatment"]
     descriptions = {
+        "approved-type": "The approved typeface, size, alignment, baseline and color were reused. The original set stays untouched.",
         "matched-font": "The selected font, size and baseline reproduced the original line pixel for pixel.",
         "original-shapes": "The changed word reuses the original letter shapes at their original size. Check grouping and spacing.",
         "visual-proposal": "Newly drawn letters require a visual check of the spelling, type style and spacing. Font identity is unknown.",
@@ -269,9 +270,9 @@ def report_page(record):
     )
 
 
-def replay(sink, master, inputs, only, pin=None):
+def replay(sink, master, inputs, only, pin=None, *, composition=None):
     # Derive the mask afresh from trusted inputs, never from a result's own difference map.
-    target, allowed, info, rect = prepare(master, inputs, only)
+    target, allowed, info, rect = prepare(master, inputs, only) if composition is None else composition
     master.emit(sink, "before/")
     after = png(target)
     if sink.compare:

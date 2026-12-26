@@ -1,61 +1,56 @@
-# BrandLatch · Social Media Templates That Stay on Brand
+# BrandLatch
 
-**Change the post. Keep the brand.** An open-source Agent Skill for repeatable Instagram carousels, stories, Facebook graphics and LinkedIn posts. Go from a short idea to GPT Image artwork, lettering and finished posters, or replace approved text or pictures and verify the result against the exact starting design.
+**Product poster and social media carousel design with GPT Image, supplied photos and reusable brand rules.** Choose your own visual direction, review one real product and reuse the same logo, typography and placement across the set.
 
-![The Tidefold sample changes one headline and keeps the logo, illustration and caption](docs/brandlatch-proof.png)
+![Six distinct ice cream sandwich posters with consistent typography and positioning](docs/brandlatch-proof.png)
 
-## Why use it?
+*Fictional campaign. GPT Image created the six product visuals and wordmark. BrandLatch applied one approved type layout and verified the six exports locally.*
 
-A creator who updates a weekly poster can reuse the same approved file and ask for one specific change. A team can deliver only a corrected slide 02 without relying on someone remembering which settings were used last time. A review page shows the original, result and a map of changed pixels. The replay check independently renders the request again and rejects an unexpected pixel even inside a selected box.
+## Start with your products
 
-| Common need | What BrandLatch provides |
+> Use $brandlatch to make a carousel from my six photos. Follow my reference, keep each product and its label intact, and show one poster first. Keep the logo and type fixed. Only the photo and product name may change.
+
+Prefer a different direction? Describe the look or open the [visual selector](skills/brandlatch/assets/showroom/index.html) locally. It offers a cinematic drink, a sunny bakery, a coordinated collection, retail price cards and a custom option. The examples are starting points. A brand's own artwork and rules take priority.
+
+| Need | Workflow |
 | --- | --- |
-| Design a new poster | Plan the subject crop across formats, generate the visual with the assistant, add exact copy locally and replay the result from saved artwork |
-| Place type on a full image | Test six positions, keep text away from reserved subject areas and lock the reviewed layout before future revisions |
-| Set up once | Logo or wordmark, fonts, palette, fixed artwork, protected regions and editable fields in a reviewed local snapshot |
-| Keep the first GPT poster | Automatically save a protected original, check its ID and start the next edit from the chosen version |
-| Match type on a flat PNG or JPEG | Reproduce the old line with a matching font, reuse original letter pixels or isolate a visually matched proposal |
-| Change a single detail | Test changes against an ink mask, precise polygon or black and white selection, including protected space inside the box |
-| Revise a series | Ordered UTF-8 CSV, optional layout selection, explicit starting version and stable slide number for a correction |
-| Stop silent drift | Missing glyphs, unavailable typefaces, text overflow, edits outside the agreed scope and changed assets stop the job |
-| Share safely | Separate final PNGs, change maps, local comparison pages and replay receipts |
+| New campaign or recurring launch | [Preview one product, approve once and run the set](skills/brandlatch/references/campaigns.md) |
+| Existing client photos | Place the supplied originals, protect product regions and review any crop or resize |
+| A new scene, element or integrated poster | [Use the host's GPT Image tool](skills/brandlatch/references/gpt-image.md) and save the result |
+| Correct a prepared card | [Replay the locked font and photo, changing only the requested words](skills/brandlatch/references/campaigns.md#one-corrected-headline-name-or-price) |
+| Change one detail on a finished JPG or PNG | [Preserve the original, check lettering and compare the exact changed area](skills/brandlatch/references/revisions.md) |
+| Own layout and brand kit | [Define or import an editable design](skills/brandlatch/references/brand-guide.md) |
 
-## Try the sample
+## Two local entry points
+
+- **[Agent Skill](skills/brandlatch/README.md)** for the conversation, creative direction, image generation through a capable host, layout, verification and corrections. Install only the `skills/brandlatch` folder. The optional server is unnecessary for the skill.
+- **[Local MCP server](mcp/README.md)** for a trusted desktop client to preview, check, render and verify a prepared product project. It starts read-only. Local output tools require an explicit launch flag. The assistant handles creative work and user approval separately.
+
+Run the sample in a fresh checkout using Python 3.11 or newer. Only the dependency installation needs a package registry. The included assets let you test the process without an account, API key or generation request.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r skills/brandlatch/requirements.txt
-python skills/brandlatch/scripts/brandlatch.py doctor
-python skills/brandlatch/scripts/brandlatch.py demo --out scratch-demo
+SKILL="$PWD/skills/brandlatch"
+APP="$SKILL/scripts/brandlatch.py"
+python -B "$APP" doctor
+python -B "$APP" demo --out scratch-demo
 ```
 
-Open `scratch-demo/headline/index.html` to see the four formats. The fictional example also creates a carousel and a revision. Use a fresh output folder for every run. Run time needs only Python 3.11+, Pillow and fontTools. Local rendering from supplied images needs no server, account or API key. [Original artwork generation](skills/brandlatch/references/gpt-image.md) uses the host’s online GPT Image tool and may use its allowance. Keep private brand assets local unless specifically authorized.
+Open `scratch-demo/index.html` in a browser. Follow the [six-product walkthrough](skills/brandlatch/references/campaigns.md) in a fresh work directory. The renderer writes numbered PNGs, individual masters, a contact sheet, local review pages and replay receipts. It stops on overflow, an unsafe crop, missing glyphs, changed inputs or edits outside the permitted area.
 
-## Install as an Agent Skill
-
-Copy the whole [brandlatch folder](skills/brandlatch) to a new directory called `brandlatch` in your client's skills location. See [installation and example prompts](skills/brandlatch/README.md), the [Agent Skills format](https://agentskills.io/specification) and [Codex skill locations](https://developers.openai.com/codex/skills/). Keep your own projects outside the installed folder.
-
-> Use $brandlatch to design a full-bleed poster for a new drink. Generate a dramatic citrus photograph with GPT Image. Keep the whole glass visible and place my exact headline where it reads clearly.
-
-> Use $brandlatch to make a complete poster for a woodland walk. Generate a pine forest illustration with GPT Image. Use the exact title “Into the hills.” and show me portrait and square versions.
-
-> Use $brandlatch to update only the headline on my approved Instagram post. Preserve the logo, type, photograph and footer. Show the comparison and verify the actual PNG.
-
-## Bring a real brand
-
-Read [the one-time brief and layout guide](skills/brandlatch/references/brand-guide.md). Define custom pixel dimensions and fixed artwork. For a completed poster, [protect the original and change one detail](skills/brandlatch/references/revisions.md). For a whole replaceable rectangle use the [offline area picker](skills/brandlatch/assets/area-picker.html). The assistant selects the field and checks the actual design. Exact letter reuse depends on the available shapes and fonts. New GPT lettering needs visual review. Hidden layers cannot be recovered from a flat image.
-
-## Verify locally
+## Verify a change
 
 ```sh
 python -B -m unittest discover -s skills/brandlatch/tests -v
+python -B -m unittest discover -s mcp -v
 python -B tools/test_picker.py
 python -B tools/package.py --out dist --smoke-test
 ```
 
-The optional browser test uses a disposable local Chrome or Chromium profile and a fictional poster. The package test extracts its allowlisted ZIP and runs the CLI outside the repository. The CI configuration targets Linux and macOS.
+The optional picker test needs desktop Chrome or Chromium. Packaging tests extract the archives outside the source and exercise their actual entry points. The workflow under `.github/workflows` targets Linux and macOS.
 
-The pixel guarantee applies to the decoded local PNG and approved input in a matching renderer. Review subject placement, spelling, contrast and rights. The tool does not publish posts, make network calls while rendering or determine platform compliance. [Details and privacy](skills/brandlatch/references/limits.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+The checks cover local decoded pixels, reviewed regions, file identities and declared rules. A person still verifies the visual style, labels, font rights, claims and real-world fit. A flat image cannot guarantee reconstruction of arbitrary lettering or hidden layers. New art through GPT Image is online and may use the host's allowance. The renderer and local server have no upload or posting function.
 
-MIT for the project. Built-in fonts use SIL OFL 1.1. See [license](LICENSE) and [attribution](skills/brandlatch/NOTICE.md).
+[Scope and privacy](skills/brandlatch/references/limits.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE) · [Artwork and font notices](skills/brandlatch/NOTICE.md)

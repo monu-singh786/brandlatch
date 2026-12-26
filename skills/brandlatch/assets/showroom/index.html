@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>BrandLatch · Choose a creative direction</title>
+<style>
+:root{--ink:#211928;--dim:#685e66;--pink:#92274a;--line:#d9d3ce;--paper:#f8f5f0}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 -apple-system,system-ui,sans-serif}
+main{width:min(1168px,93%);margin:auto;padding:22px 0 58px}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(39px,5.7vw,77px)/1.02 Georgia,serif;letter-spacing:-.052em;text-wrap:balance}
+h1{margin:26px 0 12px}h1 em{color:var(--pink)}h2{font-size:clamp(32px,3.6vw,47px);margin:6px 0 13px}h3{font-size:20px;line-height:1.22;letter-spacing:-.025em}
+p{color:var(--dim);max-width:69ch}a{color:var(--pink);font-weight:650;text-underline-offset:4px}
+header,nav,.line,.bar,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,footer,.line{justify-content:space-between}header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+header b{font-size:24px;letter-spacing:-1px}small,.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--pink)}
+header a,footer a{font-size:14px}img{width:100%;height:auto;display:block}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(11px,2vw,23px);margin:24px 0 16px}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0;max-width:100%}
+button{cursor:pointer;padding:11px 16px;border-radius:9px;border:1px solid #c4b9bc;background:white;font-size:15px;font-weight:630;line-height:1.35;text-align:center}
+button:hover{border-color:var(--pink)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #be5a22;outline-offset:4px}
+figure{margin:0}figure img{aspect-ratio:4/5;object-fit:contain;border-radius:11px}
+figure a{display:block}figure figcaption{padding:13px 0 8px}
+figure p{font-size:15px;line-height:1.4;margin:5px 0 14px;min-height:64px}figure figcaption{display:flex;flex-direction:column}figure figcaption p{flex:1}
+figure button{width:100%}.pick[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.line{border-bottom:1px solid var(--line);padding:3px 0 26px}
+details{margin-top:17px;padding:12px 15px;background:#eee9e3;border-radius:11px}
+summary{cursor:pointer;font-weight:640}details p{margin:10px 0 14px;font-size:15px}details img{max-width:948px;margin:0 auto;border-radius:9px}
+#start{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(19px,3vw,46px);align-items:start;padding-top:34px}
+#start>*{min-width:0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:17px}
+label{font-size:14px;font-weight:660;display:block;margin-top:14px}.fields label{margin:0}
+input,textarea,select{display:block;font-size:16px;font-weight:410;width:100%;background:white;border:1px solid #beb5b6;padding:11px 12px;margin-top:6px;border-radius:9px}
+textarea{resize:vertical;min-height:88px;line-height:1.48}
+aside{background:#241828;color:white;border-radius:18px;padding:clamp(18px,2.8vw,33px);position:sticky;top:15px}
+aside h3{font:normal 32px/1.18 Georgia,serif;letter-spacing:-1px;margin:6px 0 14px}
+aside p,aside small{color:#ecd9e6}aside p{font-size:14px}
+#brief{margin:9px 0 17px;padding:16px;border-radius:10px;background:#38293f;max-height:480px;overflow:auto;white-space:pre-line;overflow-wrap:anywhere;font-size:15px;line-height:1.55;user-select:all}
+.bar button{color:#241828;background:#ffe097;border:1px solid #ffe097}
+.bar button+button{background:transparent;border-color:#d6b6c8;color:white}
+#feedback{min-height:22px;margin:6px 0}#picked{color:var(--pink);font-weight:650}
+footer{padding:17px 0 0;margin-top:26px;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:920px){#start{grid-template-columns:1fr}aside{position:static}.grid{gap:15px;grid-template-columns:1fr 1fr}figure p{min-height:47px}}
+@media(max-width:680px){main{padding-top:13px;width:91%}header nav a{font-size:13px}h1{margin-top:21px;font-size:clamp(39px,9.9vw,59px)}header b{font-size:21px}.grid{display:block;margin-top:20px}
+figure{display:grid;grid-template-columns:minmax(117px,41%) 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}figure p{min-height:0;font-size:14px;margin:6px 0 12px}figure figcaption{padding:0}figure button{padding:9px 5px;font-size:14px}h3{font-size:18px}.fields{grid-template-columns:1fr}.line{padding-bottom:18px}#start{padding-top:26px}small{font-size:11px}#brief{max-height:none}}
+@media(max-width:365px){figure{gap:11px;grid-template-columns:115px 1fr}figure p{font-size:13px}figure button{font-size:13px}}
+</style></head>
+<body><main>
+<header><b>BrandLatch</b><nav aria-label="Page"><a href="#start">Bring my own style</a><a href="#range" id="open-series">See six products</a></nav></header>
+<h1>Your products. <em>Your look.</em></h1>
+<p>Choose a direction or describe your own. Try one poster with your product, then decide what should stay fixed across the set.</p>
+<section aria-label="Optional visual references" class="grid">
+<figure><a href="citrus.jpg"><img src="citrus.jpg" width="728" height="910" alt="A blood orange soda with a citrus splash and flowing cream and orange type"></a><figcaption><h3>Cinematic drinks</h3><p>Rich shadows, a splash of light and bold lettering beside the glass.</p><button data-key="citrus" class="pick" aria-pressed="false">Try this mood</button></figcaption></figure>
+<figure><a href="bakery.jpg"><img src="bakery.jpg" width="728" height="910" alt="A croissant box offer with bold navy lettering on a sunny yellow background"></a><figcaption><h3>Bakery offer</h3><p>Warm photography, playful type and a price you can read at a glance.</p><button data-key="bakery" class="pick" aria-pressed="false">Try this mood</button></figcaption></figure>
+<figure><a href="collection.jpg"><img src="collection.jpg" width="728" height="910" alt="A raspberry ice cream sandwich under a yellow script wordmark on cobalt"></a><figcaption><h3>Product series</h3><p>One signature, one lighting style and a different product on every slide.</p><button data-key="collection" class="pick" aria-pressed="false">Try this mood</button></figcaption></figure>
+<figure><a href="retail.png"><img src="retail.png" width="561" height="701" alt="Lemon ice cream sandwich with a smaller wordmark, a bold cream name on the left and a price on the right"></a><figcaption><h3>Retail price cards</h3><p>Compact branding with bold names and prices on one clear line.</p><button data-key="retail" class="pick" aria-pressed="false">Try this mood</button></figcaption></figure>
+</section>
+<div class="line"><button data-key="custom" class="pick" aria-pressed="true">Use my own direction</button><p>Fictional examples. Select any picture to enlarge it.</p></div>
+<details id="range"><summary>See one design across six products</summary><p>GPT Image created each product visual and the script wordmark. The same wordmark file and type settings carry across all six photos. Each flavor keeps its own name.</p><a href="series.jpg"><img loading="lazy" src="series.jpg" width="1296" height="1080" alt="Six ice cream sandwich posters with consistent typography, color and placement"></a></details>
+<section id="start" aria-labelledby="startTitle">
+<div><div class="eyebrow">One-time preferences</div><h2 id="startTitle">What should stay the same?</h2>
+<p>Fill in only what matters or tell your assistant in plain language. You can attach product photos, fonts or a visual reference in your chat.</p>
+<div class="fields"><label>Brand or project<input id="brand" maxlength="80" autocomplete="off" placeholder="Your name or brand"></label>
+<label>Where will it appear?<select id="format"><option>Instagram portrait</option><option>Instagram carousel</option><option>Instagram Story</option><option>Facebook post</option><option>LinkedIn post</option><option>Custom size or channel</option></select></label></div>
+<label>Creative direction <span id="picked">· My own</span><textarea id="look" maxlength="850" rows="3" placeholder="Describe a mood, a font or a reference. Leave blank for a proposal."></textarea></label>
+<label>Keep fixed<textarea rows="2" maxlength="520" id="fixed" placeholder="Logo, fonts, colors, product labels, size and placement"></textarea></label>
+<label>What may change?<textarea id="vary" maxlength="600" rows="2" placeholder="Only the product photo and the product name, in my order"></textarea></label>
+<label>Artwork source<select id="source"><option value="original">Use my original photos</option><option value="hybrid">Keep my products and create separate new artwork</option><option value="generate">Create original artwork with GPT Image</option></select></label>
+</div>
+<aside><small>Use in your assistant</small><h3>First poster brief</h3>
+<div id="brief" role="region" tabindex="0" aria-label="Copy-ready request"></div>
+<div class="bar"><button id="copy">Copy brief</button><button id="save">Save a text copy</button></div><p id="feedback" role="status"></p>
+<p>Review the brief, then send it with your products. The page sends nothing. Saving creates a local text file. You can approve a style after you see the first poster.</p>
+</aside></section>
+<footer><p>Keep product images and brand files private. Request a new review if your rules change.</p><a href="#">Back to top ↑</a></footer>
+<noscript><p>You can use the visual examples without scripts. Tell your assistant which details to keep and request a draft first.</p></noscript>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+const directions={
+custom:["My own",""],
+citrus:["Cinematic drinks","Rich color, crisp side lighting and confident hand lettering. Leave breathing room around the product."],
+bakery:["Bakery offer","Warm close-up product photography with bold rounded branding. Make any supplied offer easy to read."],
+collection:["Product series","A bold studio series with one consistent wordmark, a clean product silhouette, a strong background color and one product name per slide."],
+retail:["Retail price cards","Compact brand mark at the top. Bold left-aligned product names and right-aligned prices, on the same baseline. Use only the exact names and prices I provide."]
+};
+let choice="custom";
+const sources={
+original:"Use my supplied originals. Preserve the product, packaging and label. Ask before any cropping, external processing or new artwork.",
+hybrid:"Use my product photos intact. Create any new visual layers separately with GPT Image. Keep my original files local unless I explicitly allow a transfer.",
+generate:"Use the latest available built-in GPT Image for every new visual and graphic element. Ask before using a private reference online."
+};
+const clean=id=>get(id).value.trim();
+function refresh(){
+ const lines=["Use $brandlatch for my "+clean("format")+" design"+(clean("brand")?" for "+clean("brand"):"")+".",sources[clean("source")]];
+ if(choice!=="custom")lines.push(directions[choice][1]+" Adapt the reference to my brand without copying its identity or sample words.");
+ if(clean("look"))lines.push("My direction is “"+clean("look")+"”.");
+ if(!clean("look")&&choice==="custom")lines.push("Use my reference or propose an original direction for my product.");
+ lines.push("Keep "+(clean("fixed")||"the approved branding, typography, colors and placement")+" fixed.");
+ lines.push("Allow changes only to "+(clean("vary")||(choice==="retail"?"the product, name and confirmed price, in my supplied order":"the product photo and its name, in the supplied order"))+".");
+ lines.push("Preserve each original automatically. Show one actual draft first. Wait for my approval before saving this style and applying it to the set. Check every final image.");
+ get("brief").textContent=lines.join("\n\n");get("feedback").textContent="";
+}
+for(const b of document.querySelectorAll(".pick")){
+ b.addEventListener("click",()=>{
+ choice=b.dataset.key;
+ for(const other of document.querySelectorAll(".pick")){
+ other.setAttribute("aria-pressed",String(other===b));
+ other.textContent=other.dataset.key==="custom"?"Use my own direction":other===b?"Selected ✓":"Try this mood";
+ }
+ get("picked").textContent="· "+directions[choice][0];get("vary").placeholder=choice==="retail"?"Product, name and confirmed price, in my order":"Only the product photo and the product name, in my order";refresh();
+ get("start").scrollIntoView({block:"start"});get("brand").focus({preventScroll:true});
+ });
+}
+get("open-series").addEventListener("click",()=>{get("range").open=true});
+document.querySelectorAll("input,textarea,select").forEach(x=>{x.addEventListener("input",refresh);x.addEventListener("change",refresh)});
+get("copy").onclick=async()=>{
+ try{await navigator.clipboard.writeText(get("brief").textContent);get("feedback").textContent="Brief copied. Review it before sending."}
+ catch{const r=document.createRange();r.selectNodeContents(get("brief"));const s=window.getSelection();s.removeAllRanges();s.addRange(r);get("feedback").textContent="The brief is selected. Use Copy on your device."}
+};
+get("save").onclick=()=>{
+ const f=new Blob([get("brief").textContent+"\n"],{type:"text/plain;charset=utf-8"});
+ const link=document.createElement("a");link.download="brandlatch-brief.txt";link.href=URL.createObjectURL(f);link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1200);
+ get("feedback").textContent="Text export requested. Keep this file with your project.";
+};
+refresh();
+</script>
+</body></html>
